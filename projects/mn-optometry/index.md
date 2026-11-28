@@ -22,7 +22,7 @@ permalink: /projects/mn-optometry/
 <div style="max-width:70rem;margin:auto;padding:0 clamp(1.1rem,5vw,4rem) 3rem">
 <header style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0;border-bottom:1px solid #ddd">
 <a href="/" aria-label="קריאייטיב מונסטר, עמוד הבית"><img src="/assets/studio/logo/logo.svg" width="108" height="40" style="object-fit:contain" alt="קריאייטיב מונסטר"></a>
-<a href="/product-design/" style="color:inherit">עיצוב ופיתוח מוצר</a>
+<span>עיצוב ופיתוח מוצר</span>
 </header>
 <main style="display:block">
 <h1 style="font-size:clamp(2.3rem,6.4vw,5rem);line-height:1.05;letter-spacing:-.04em;margin:clamp(2rem,6vw,5rem) 0 .7rem">המעקה שהפך למשקפיים</h1>
@@ -43,7 +43,7 @@ permalink: /projects/mn-optometry/
 <figcaption style="padding:.7rem 0 0;line-height:1.6">המעקה הבנוי בתאורת הרחוב.</figcaption>
 </figure>
 </main>
-<footer style="display:flex;gap:1.6rem;margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd"><a href="/product-design/" style="color:inherit">לפרויקטים נוספים בעיצוב מוצר</a><a href="/#contact" style="color:inherit">קשר</a></footer>
+<footer style="display:flex;gap:1.6rem;margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd"><a href="/selected-work/" style="color:inherit">לעבודות הנבחרות</a><a href="/#contact" style="color:inherit">קשר</a></footer>
 </div>
 </body>
 </html>
