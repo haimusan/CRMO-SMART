@@ -40,6 +40,20 @@
 <a aria-controls="crmo-auth-modal" aria-expanded="false" href="#" id="login-trigger" title="סטודיו לקוחות">סטודיו לקוחות</a>
 </nav>
 </div>
-</header><main class="stage"><!-- portfolio-intro --><section id="crmo-loading"><h1>עיצוב ביתנים לתערוכות</h1><p>ביתנים וחללי תערוכה שמשלבים שילוט, תצוגת מוצרים ועמדות מפגש. הגלריה כוללת את ביתן אסם־נסטלה בישראפוד, את נמל חיפה ואת ביתן Mustela בתערוכת Babyland.</p><noscript><nav aria-label="עמודי הסטודיו"><a href="https://www.crmo.co.il/">קריאייטיב מונסטר</a> · <a href="https://www.crmo.co.il/selected-work/">פרויקטים נבחרים בעיצוב מסחרי</a> · <a href="https://www.crmo.co.il/contact/">יצירת קשר עם קריאייטיב מונסטר</a></nav></noscript></section><!-- /portfolio-intro --></main></div><script src="public/content-sync.js?v=3341-live"></script><link rel="stylesheet" href="public/project-votes.css?v=3320"><link rel="stylesheet" href="public/kcc-full-view.css?v=3319"><script src="public/project-votes.js?v=3316"></script><script src="public/viewer.js?v=3351"></script><script defer src="public/crmo-smart-framing.js?v=3334-kimberly-full-frame"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="public/auth-client.js?v=3351-display-parity"></script><script src="public/auth-modal.js?v=3351"></script><script src="public/mobile.js?v=3351"></script></body></html>
+</header><main class="stage"><!-- portfolio-intro --><section id="crmo-loading"><h1>עיצוב ביתנים לתערוכות</h1><p>ביתנים וחללי תערוכה שמשלבים שילוט, תצוגת מוצרים ועמדות מפגש. הגלריה כוללת את ביתן אסם־נסטלה בישראפוד, את נמל חיפה ואת ביתן Mustela בתערוכת Babyland.</p><p id="huggies-exhibition-link" style="margin:.65rem 0"><a href="/projects/huggies/#babyland" style="color:inherit;text-underline-offset:.2em">לביתן Huggies בתערוכת Babyland 2023</a></p><noscript><nav aria-label="עמודי הסטודיו"><a href="https://www.crmo.co.il/">קריאייטיב מונסטר</a> · <a href="https://www.crmo.co.il/selected-work/">פרויקטים נבחרים בעיצוב מסחרי</a> · <a href="https://www.crmo.co.il/contact/">יצירת קשר עם קריאייטיב מונסטר</a></nav></noscript></section><!-- /portfolio-intro --></main></div><script>
+(() => {
+  const link = document.getElementById('huggies-exhibition-link');
+  document.addEventListener('DOMContentLoaded', () => {
+    const stack = document.getElementById('crmo3047GalleryStack');
+    if (!link || !stack) return;
+    function placeLink() {
+      const copy = stack.querySelector('.crmo3047-gallery-copy');
+      if (copy && !copy.contains(link)) copy.append(link);
+    }
+    placeLink();
+    new MutationObserver(placeLink).observe(stack, { childList: true });
+  });
+})();
+</script><script src="public/content-sync.js?v=3341-live"></script><link rel="stylesheet" href="public/project-votes.css?v=3320"><link rel="stylesheet" href="public/kcc-full-view.css?v=3319"><script src="public/project-votes.js?v=3316"></script><script src="public/viewer.js?v=3351"></script><script defer src="public/crmo-smart-framing.js?v=3334-kimberly-full-frame"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="public/auth-client.js?v=3351-display-parity"></script><script src="public/auth-modal.js?v=3351"></script><script src="public/mobile.js?v=3351"></script></body></html>
 
 
