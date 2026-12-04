@@ -256,7 +256,7 @@ function ensureContactSection(section = {}) {
       desc,
       titleMobile: String(section.titleMobile || title),
       descMobile: String(section.descMobile || desc),
-      email: String(section.email || 'crmo@crmo.co.il'),
+      email: String((section.email || 'hi@crmo.co.il').replace(/^crmo@crmo\.co\.il$/i, 'hi@crmo.co.il')),
       whatsapp: String(section.whatsapp || '052-3346374'),
       whatsappIcon: String(section.whatsappIcon || 'assets/studio/icons/social/whatsapp.svg'),
       emailIcon: String(section.emailIcon || 'assets/studio/icons/social/email.svg'),
@@ -281,7 +281,7 @@ function ensureAccessibilitySection(section = {}) {
       toggleLabel: String(section.toggleLabel || '+ הצהרת נגישות'),
       p1: String(section.p1 || 'Creative Monster פועלת להפוך את התוכן באתר לנגיש עבור כלל המשתמשים, לרבות אנשים עם מוגבלויות. האתר נבנה בהתאם להנחיות WCAG 2.0/2.1 ברמת AA במידת האפשר, ומותאם לשימוש במחשב ובמכשירים ניידים.'),
       p2: String(section.p2 || 'ניווט מקלדת מלא, היררכיית כותרות תקינה, יחס ניגודיות מספק וטפסים עם תוויות. תמיכה בקוראי מסך נפוצים (NVDA / JAWS) ובדפדפנים מובילים. תמונות כוללות טקסט חלופי היכן שרלוונטי; אנימציות/וידאו – ללא הבהובים מסוכנים.'),
-      p3: String(section.p3 || 'סיוע ומשוב: אם נתקלתם בבעיה או שיש לכם הצעת שיפור, נשמח לדעת ולתקן בהקדם. כתובת מייל: crmo@crmo.co.il · טלפון / WhatsApp: 052‑3346374.')
+      p3: String(section.p3 || 'סיוע ומשוב: אם נתקלתם בבעיה או שיש לכם הצעת שיפור, נשמח לדעת ולתקן בהקדם. כתובת מייל: hi@crmo.co.il · טלפון / WhatsApp: 052‑3346374.').replace(/crmo@crmo\.co\.il/gi, 'hi@crmo.co.il')
     };
   }
 
