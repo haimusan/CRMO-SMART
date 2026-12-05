@@ -478,7 +478,20 @@ function getBrandGalleryContentScore(gallery) {
 
 function ensureAllGalleries(rawGalleries) {
     const original = (Array.isArray(rawGalleries) ? rawGalleries : []).map((gallery, index) => normalizeGallery(gallery, index));
-    return STORAGE_LAYOUT.remapReferences(original, ensureAllGalleriesCore(STORAGE_LAYOUT.prepare(original)));
+    const result = STORAGE_LAYOUT.remapReferences(original, ensureAllGalleriesCore(STORAGE_LAYOUT.prepare(original)));
+    const index = result.findIndex(gallery => gallery.galleryId === 'intro');
+    if (index < 0) return result;
+    const tiles = result[index].tiles;
+    if (!tiles.some(tile => tile.tileId === 'nicole-stands-print')) {
+      const media = [
+        ['/assets/kcc-archive-20261026/kcc-20261026-220755.webp', 'סטנד המטליות האנטיבקטריאליות'],
+        ['/assets/kcc-archive-20261026/kcc-20261026-220715.webp', 'סטנד כפפות הניטריל'],
+        ['https://haimhaleva.com/assets/nicole-antibacterial-stand-artwork.webp', 'פריסת הדפוס לסטנד'],
+        ['https://haimhaleva.com/assets/nicole-antibacterial-launch-creative.webp', 'מודעת השקת סדרת המטליות']
+      ].map(([src,title], i) => ({id:'nicole-print-'+i, src, title, type:'image'}));
+      tiles.push(normalizeTile({tileId:'nicole-stands-print',meta:{brand:'ניקול',client:'קימברלי־קלארק'},overlay:{title:'ניקול | סטנדים ופרינט',desc:'מתקני תצוגה למטליות ולכפפות, פריסת דפוס ומודעת השקה.',link:'/projects/nicole/'},display:{multiItemMode:true,showLinkInTile:true,openLinkInNewTab:true},media},index,tiles.length));
+    }
+    return result;
   }
 
 function ensureAllGalleriesCore(rawGalleries) {
@@ -1593,7 +1606,10 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   const candidateKeys = new Set();
   let suppressed = 0;
   grid.replaceChildren();
-  (gallery.tiles || []).forEach((tile, tileIndex) => {
+  const ordered = (gallery.tiles || []).map((tile,tileIndex)=>({tile,tileIndex}));
+  const nicole = ordered.findIndex(item=>item.tile.tileId==='nicole-stands-print');
+  if(nicole>2) ordered.splice(2,0,ordered.splice(nicole,1)[0]);
+  ordered.forEach(({tile,tileIndex}) => {
     if (candidates.length >= limit || tile?.isVisible === false) return;
     if (!isBrandWall && !tileHasMeaningfulContent(tile)) return;
     const key = crmoProjectKey(tile);
