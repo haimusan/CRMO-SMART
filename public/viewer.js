@@ -491,6 +491,28 @@ function ensureAllGalleries(rawGalleries) {
       ].map(([src,title], i) => ({id:'nicole-print-'+i, src, title, type:'image'}));
       tiles.push(normalizeTile({tileId:'nicole-stands-print',meta:{brand:'ניקול',client:'קימברלי־קלארק'},overlay:{title:'ניקול | סטנדים ופרינט',desc:'מתקני תצוגה למטליות ולכפפות, פריסת דפוס ומודעת השקה.',link:'/projects/nicole/'},display:{multiItemMode:true,showLinkInTile:true,openLinkInNewTab:true},media},index,tiles.length));
     }
+    const nicoleTile = tiles.find(tile=>tile.tileId==='nicole-stands-print');
+    const healthyTowel = [
+      {name:'Nicole-37-corrected', label:'מתחם מכירה'},
+      {name:'Nicole-24-1-corrected', label:'כובש מדף'}
+    ].map(({name,label})=>({id:name,type:'image',src:'/assets/projects/nicole/'+name+'.webp',fileName:name+'.png',title:'ניקול | המגבת הבריאה — '+label,useOwnText:true,isEnabled:true,isVisible:true}));
+    nicoleTile.media=[...healthyTowel,...nicoleTile.media.filter(m=>!healthyTowel.some(t=>t.id===m.id))];
+    const brandWall=result.find(g=>g.galleryId==='our-brands');
+    if(brandWall){
+      let brand=brandWall.tiles.find(t=>/^(ניקול|nicole)$/i.test(String(t.meta?.brand||t.overlay?.title||'').trim()));
+      const ref={galleryIndex:index,tileIndex:tiles.indexOf(nicoleTile)};
+      if(!brand){
+        brand=normalizeTile({tileId:'nicole-brand',meta:{brand:'ניקול',client:'קימברלי־קלארק'},overlay:{title:'ניקול'},media:[healthyTowel[0]]},result.indexOf(brandWall),brandWall.tiles.length);
+        brandWall.tiles.push(brand);
+      }
+      brand.brandConfig={...brand.brandConfig,enableLightbox:true,attachedWorkRefs:[ref]};
+    }
+    for(const [slot,slug] of ['shop-in-shop','shelf-talkers'].entries()){
+      const gi=result.findIndex(g=>g.meta?.slug===slug||g.meta?.label===slug);
+      if(gi<0)continue;
+      const list=result[gi].tiles,id='nicole-healthy-'+slug;
+      if(!list.some(t=>t.tileId===id))list.push(normalizeTile({tileId:id,meta:{brand:'ניקול'},overlay:{title:healthyTowel[slot].title,link:'/projects/nicole/'},media:[healthyTowel[slot]]},gi,list.length));
+    }
     return result;
   }
 
@@ -1607,7 +1629,7 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   let suppressed = 0;
   grid.replaceChildren();
   const ordered = (gallery.tiles || []).map((tile,tileIndex)=>({tile,tileIndex}));
-  const nicole = ordered.findIndex(item=>item.tile.tileId==='nicole-stands-print');
+  const nicole = ordered.findIndex(item=>/^(nicole-stands-print|nicole-healthy-|nicole-brand)/.test(item.tile.tileId));
   if(nicole>2) ordered.splice(2,0,ordered.splice(nicole,1)[0]);
   ordered.forEach(({tile,tileIndex}) => {
     if (candidates.length >= limit || tile?.isVisible === false) return;
@@ -1627,6 +1649,13 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   candidates.slice(0,count).forEach(({tile,tileIndex,key})=>{
     const card = createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled);
     if (!isBrandWall) { card.dataset.crmoProjectKey = key; alreadyShown.add(key); }
+    if(tile.tileId==='nicole-stands-print'){
+      card.id='nicole-stands-print';
+      const caption=document.createElement('strong');
+      caption.textContent='ניקול | סטנדים ופרינט';
+      card.querySelector('article').append(caption);
+      caption.style.cssText='position:absolute;bottom:0;right:0;background:white;color:#171717;padding:.3em .65em;pointer-events:none';
+    }
     grid.appendChild(card);
     visibleIndexes.push(tileIndex);
   });
