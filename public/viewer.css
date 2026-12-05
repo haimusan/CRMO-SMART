@@ -2572,3 +2572,15 @@ header{background:#fff !important;border-bottom:1px solid #e6e6e6 !important;}
 .crmo-ux-empty-tile { aspect-ratio:16 / 9; background:#f5f5f5; pointer-events:none; }
 .crmo-route-home{display:block;width:max-content;margin:28px auto;padding:10px 20px;border:1px solid #111;color:#111;text-decoration:none}
 .crmo-route-name{text-align:center;font:500 16px/1.5 Rubik,Arial,sans-serif;margin:20px 0 0}
+
+/* Keep the full Babyland photo visible and its five views in a single row. */
+#crmo3047ThumbStrip:has(img[src*="/assets/huggies-final/"]) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 10px);
+}
+#crmo3047ThumbStrip:has(img[src*="/assets/huggies-final/"]) .crmo3045-thumb {
+  min-width: 0;
+}
+#crmo3047LbView:has(img[src*="/assets/huggies-final/"]) {
+  background: #f7f7f7;
+}
