@@ -7,20 +7,21 @@ const seen=new WeakMap(),cache=new Map(),pending=new Set();let active=0;
 function key(src){try{return new URL(src,location.href).pathname;}catch{return src;}}
 
 function isArielFullFrame(path){
- return /\/(?:assets\/(?:ariel-brand-|portfolio\/(?:web-optimized|portfolio-review)\/ariel-)|gallery-4-tile-05\/ariel-exterior-approved-)/.test(path);
+ return path==='/assets/portfolio/ariel-brand-baguette-trimmed.svg' || /\/(?:assets\/(?:ariel-brand-|portfolio\/(?:web-optimized|portfolio-review)\/ariel-)|gallery-4-tile-05\/ariel-exterior-approved-)/.test(path);
 }
 function isKimberlyFullFrame(src){
  const path=key(src);
  return path.startsWith('/assets/kcc-archive-20261026/') ||
   /\/exhibitions\/tile\/(1792344119914-ynj5bd|1792344201298-4610edd4eb6268|1792344201300-723afa67db39d|1792344201301-65a063ac5a33|1792344201302-0736d5a9a1574)\//.test(path);
 }
-function applyFullFrame(el){
+function applyFullFrame(el, project='kimberly'){
+
  if(!el.isConnected)return;
  el.style.setProperty('object-fit','contain','important');
  el.style.setProperty('object-position','50% 50%','important');
  el.style.setProperty('transform','none','important');
  el.style.removeProperty('transform-origin');
- el.dataset.crmoAutoFrame='kimberly-full-frame';
+ el.dataset.crmoAutoFrame=project+'-full-frame';
 }
 
 function apply(el,a){
@@ -58,7 +59,14 @@ function analyze(im){
  const m=Math.min(...e)+.002;return {crop:[m,m,1-m,1-m]};
 }
 async function inspect(el,src){
- if(isArielFullFrame(key(src)) || isKimberlyFullFrame(src)){applyFullFrame(el);return;}
+ if(isArielFullFrame(key(src))){
+  applyFullFrame(el,'ariel');
+  if(key(src)==='/assets/ariel-brand-baguette.webp'){
+   el.src='/assets/portfolio/ariel-brand-baguette-trimmed.svg';
+  }
+  return;
+ }
+ if(isKimberlyFullFrame(src)){applyFullFrame(el);return;}
  const path=key(src);if(REVIEWED[path]){apply(el,REVIEWED[path]);return;}
  apply(el,null);
  if(!cache.has(src))cache.set(src,new Promise(resolve=>{
