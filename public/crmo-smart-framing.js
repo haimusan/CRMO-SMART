@@ -59,6 +59,10 @@ function analyze(im){
  const m=Math.min(...e)+.002;return {crop:[m,m,1-m,1-m]};
 }
 async function inspect(el,src){
+ if(key(src).startsWith('/assets/huggies-final/') && el.closest('dialog')){
+  applyFullFrame(el,'babyland');
+  return;
+ }
  if(isArielFullFrame(key(src))){
   applyFullFrame(el,'ariel');
   if(key(src)==='/assets/ariel-brand-baguette.webp'){
