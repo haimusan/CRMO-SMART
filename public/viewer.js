@@ -515,6 +515,15 @@ function ensureAllGalleries(rawGalleries) {
       const list=result[gi].tiles,id='nicole-healthy-'+slug;
       if(!list.some(t=>t.tileId===id))list.push(normalizeTile({tileId:id,meta:{brand:'ניקול'},overlay:{title:healthyTowel[slot].title},media:[healthyTowel[slot]]},gi,list.length));
     }
+    const shelfIndex = result.findIndex(g => [g.galleryId,g.meta?.slug,g.meta?.label].includes('shelf-talkers'));
+    if (shelfIndex >= 0) {
+      const entries = result[shelfIndex].tiles;
+      const id = 'huggies-extra-care-shelf-he';
+      if (!entries.some(t => t.tileId === id)) {
+        const title = 'האגיס אקסטרה קר | כובש מדף';
+        entries.push(normalizeTile({tileId:id,meta:{brand:'האגיס'},overlay:{title},media:[{id,title,type:'image',src:'/assets/projects/huggies/14-01-hozez-kovesh-hadmaya.jpg',fileName:'14-01-hozez-kovesh-hadmaya.jpg',isEnabled:true,isVisible:true}]},shelfIndex,entries.length));
+      }
+    }
     return result;
   }
 
