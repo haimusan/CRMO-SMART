@@ -496,6 +496,8 @@ function ensureAllGalleries(rawGalleries) {
       {name:'Nicole-37-corrected', label:'מתחם מכירה'},
       {name:'Nicole-24-1-corrected', label:'כובש מדף'}
     ].map(({name,label})=>({id:name,type:'image',src:'/assets/projects/nicole/'+name+'.webp',fileName:name+'.png',title:'ניקול | המגבת הבריאה — '+label,useOwnText:true,isEnabled:true,isVisible:true}));
+    nicoleTile.overlay.link='';
+    nicoleTile.display.showLinkInTile=false;
     nicoleTile.media=[...healthyTowel,...nicoleTile.media.filter(m=>!healthyTowel.some(t=>t.id===m.id))];
     const brandWall=result.find(g=>g.galleryId==='our-brands');
     if(brandWall){
@@ -511,7 +513,7 @@ function ensureAllGalleries(rawGalleries) {
       const gi=result.findIndex(g=>g.meta?.slug===slug||g.meta?.label===slug);
       if(gi<0)continue;
       const list=result[gi].tiles,id='nicole-healthy-'+slug;
-      if(!list.some(t=>t.tileId===id))list.push(normalizeTile({tileId:id,meta:{brand:'ניקול'},overlay:{title:healthyTowel[slot].title,link:'/projects/nicole/'},media:[healthyTowel[slot]]},gi,list.length));
+      if(!list.some(t=>t.tileId===id))list.push(normalizeTile({tileId:id,meta:{brand:'ניקול'},overlay:{title:healthyTowel[slot].title},media:[healthyTowel[slot]]},gi,list.length));
     }
     return result;
   }
