@@ -550,6 +550,16 @@ const normalizeMedia = (m, galleryIndex, tileIndex, mediaIndex) => ({
     isEnabled: m?.isEnabled !== false
   });
 
+function hebrewCampaignMedia(tile) {
+    const media = Array.isArray(tile?.media) ? tile.media : [];
+    const isKotexOnline = String(tile?.overlay?.link || '').includes('/projects/kotex/#digital') ||
+      (/(?:kotex|קוטקס)/i.test(tile?.overlay?.title || '') && /סופר.פארם/.test(tile.overlay.title));
+    if (!isKotexOnline) return media;
+    const localImages = ["https://www.crmo.co.il/assets/portfolio/web-optimized/00-opener-36befc6fe376.webp","https://swkxhqrovsdfpqbskcyp.supabase.co/storage/v1/object/public/galleries/branding/gallery-5-tile-14/1793080826844-dd26469d2ae7e8/2026-10-27T06-01-08-603Z_e1a4471a-edb5-4f95-ba62-09c108da3163_01-social.jpg","https://swkxhqrovsdfpqbskcyp.supabase.co/storage/v1/object/public/galleries/branding/gallery-5-tile-14/1793080826876-b8fd8c82a57e48/2026-10-27T06-01-09-003Z_b438c318-6353-49f9-bd62-f8d898853320_02-banners.jpg"];
+    return localImages.map((src, index) => media.find(item => item.src === src) ||
+      {id: 'kotex-online-he-' + index, src, type: 'image'});
+  }
+
 const normalizeTile = (tile, galleryIndex, tileIndex) => ({
     tileId: tile?.tileId || `gallery-${galleryIndex + 1}-tile-${String(tileIndex + 1).padStart(2,'0')}`,
     meta: { client: String(tile?.meta?.client || ''), brand: String(tile?.meta?.brand || '') },
@@ -564,7 +574,7 @@ const normalizeTile = (tile, galleryIndex, tileIndex) => ({
       attachedWorkRefs: Array.isArray(tile?.brandConfig?.attachedWorkRefs) ? tile.brandConfig.attachedWorkRefs.map((ref) => ({ galleryIndex: Number(ref?.galleryIndex || 0), tileIndex: Number(ref?.tileIndex || 0) })).filter((ref) => Number.isFinite(ref.galleryIndex) && Number.isFinite(ref.tileIndex)).slice(0, 18) : []
     },
     isVisible: tile?.isVisible !== false,
-    media: Array.isArray(tile?.media) ? tile.media.map((m, i) => normalizeMedia(m, galleryIndex, tileIndex, i)).filter((m) => m.src) : []
+    media: hebrewCampaignMedia(tile).map((m, i) => normalizeMedia(m, galleryIndex, tileIndex, i)).filter((m) => m.src)
   });
 
 const normalizeGallery = (gallery, galleryIndex) => {
