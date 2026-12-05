@@ -70,3 +70,7 @@ body.crmo-menu-open{overflow:hidden}
 #crmo3047ThumbStrip>button{flex:0 0 clamp(58px,8vw,96px)}
 #crmo3047ThumbStrip img{object-fit:contain!important}
 @media(max-width:700px){#crmo3047Lightbox .crmo3045-lb-body{height:min(88dvh,780px);grid-template-rows:minmax(0,55%) minmax(0,1fr)}}
+
+#crmo3047Lightbox.crmo3045-dialog[open],#crmo3047Lightbox .crmo3045-modal,#crmo3047Lightbox .crmo3045-lb-body{height:min(86dvh,920px)!important;max-height:min(86dvh,920px)!important;box-sizing:border-box!important}
+#crmo3047Lightbox .crmo3045-lb-body{display:grid!important;grid-template-rows:minmax(0,1fr) minmax(135px,32%)!important}
+#crmo3047Lightbox .crmo3045-lb-view{align-self:stretch!important}
