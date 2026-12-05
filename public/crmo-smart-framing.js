@@ -6,6 +6,9 @@ const REVIEWED={"/storage/v1/object/public/galleries/stores/gallery-4-tile-02/17
 const seen=new WeakMap(),cache=new Map(),pending=new Set();let active=0;
 function key(src){try{return new URL(src,location.href).pathname;}catch{return src;}}
 
+function isArielFullFrame(path){
+ return /\/(?:assets\/(?:ariel-brand-|portfolio\/(?:web-optimized|portfolio-review)\/ariel-)|gallery-4-tile-05\/ariel-exterior-approved-)/.test(path);
+}
 function isKimberlyFullFrame(src){
  const path=key(src);
  return path.startsWith('/assets/kcc-archive-20261026/') ||
@@ -55,7 +58,7 @@ function analyze(im){
  const m=Math.min(...e)+.002;return {crop:[m,m,1-m,1-m]};
 }
 async function inspect(el,src){
- if(isKimberlyFullFrame(src)){applyFullFrame(el);return;}
+ if(isArielFullFrame(key(src)) || isKimberlyFullFrame(src)){applyFullFrame(el);return;}
  const path=key(src);if(REVIEWED[path]){apply(el,REVIEWED[path]);return;}
  apply(el,null);
  if(!cache.has(src))cache.set(src,new Promise(resolve=>{
