@@ -1621,6 +1621,8 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   candidates.slice(0,count).forEach(({tile,tileIndex,key})=>{
     const card = createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled);
     if (!isBrandWall) { card.dataset.crmoProjectKey = key; alreadyShown.add(key); }
+    if (tile.tileId === 'retail-pos-kcc-20261026-nikol-antibacterial') card.id = 'nicole-stands-print';
+    if (tile.tileId === 'retail-pos-kcc-20261026-nikol-gloves') card.id = 'nicole-gloves';
     grid.appendChild(card);
     visibleIndexes.push(tileIndex);
   });
