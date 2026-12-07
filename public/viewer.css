@@ -308,7 +308,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       background: #dcdcdc;
     }
@@ -627,7 +627,7 @@
 
     .thumb-btn.active { outline: 2px solid #111; }
     .thumb-btn img,
-    .thumb-btn video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-btn video { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .editor-body {
       padding: 16px;
@@ -742,7 +742,7 @@
     .editor-preview-thumb video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
     .layer-card.active {
@@ -787,7 +787,7 @@
     }
 
     .layer-preview img,
-    .layer-preview video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .layer-preview video { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .layer-fields {
       display: grid;
@@ -864,7 +864,7 @@
 
     .tile:hover .tile-media,
     .tile:focus-visible .tile-media {
-      transform: scale(1.018);
+      transform: none;
     }
 
     .tile-edit-btn {
@@ -1332,7 +1332,7 @@
     .layer-preview video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -1555,7 +1555,7 @@
   .tile-editor-top textarea{min-height:84px;resize:vertical;line-height:1.35}
   .tile-editor-stage-wrap{display:flex;flex-direction:column;gap:8px}
   .tile-editor-stage{aspect-ratio:16/9;background:#d2d2d2;border:1px solid rgba(0,0,0,.12);overflow:hidden;position:relative;border-radius:0}
-  .tile-editor-stage .tile-media,.tile-editor-stage .lightbox-media,.tile-editor-stage img,.tile-editor-stage video{width:100%;height:100%;object-fit:cover;display:block}
+  .tile-editor-stage .tile-media,.tile-editor-stage .lightbox-media,.tile-editor-stage img,.tile-editor-stage video{width:100%;height:100%;object-fit:contain;display:block}
   .tile-editor-copy{border-bottom:1px solid rgba(0,0,0,.14);padding:6px 0 10px;min-height:72px;display:flex;flex-direction:column;gap:4px;background:transparent}
   .tile-editor-copy.is-compact{min-height:52px}
   .tile-editor-copy-title{font-size:18px;font-weight:700;color:#111;text-align:right}
@@ -1569,7 +1569,7 @@
   .editor-preview-thumb.active{border-color:#111}
   .editor-preview-thumb.is-muted{opacity:.42}
   .editor-preview-thumb.is-hidden{opacity:.5;filter:grayscale(1)}
-  .editor-preview-thumb img,.editor-preview-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .editor-preview-thumb img,.editor-preview-thumb video{width:100%;height:100%;object-fit:contain;display:block}
   .thumb-toolbar{position:absolute;inset:auto 4px 4px 4px;display:flex;justify-content:space-between;align-items:center;gap:4px;pointer-events:none}
   .thumb-index{background:rgba(255,255,255,.9);color:#111;font-size:13px;line-height:1;padding:5px 7px;pointer-events:auto}
   .thumb-actions{display:flex;gap:4px;pointer-events:auto}
@@ -2021,7 +2021,7 @@ header{background:#fff !important;border-bottom:1px solid #e6e6e6 !important;}
   .crmo3045-gallery-editor-grid .crmo3045-tile-wrap.drop-before{box-shadow:inset 4px 0 0 #111}
   .crmo3045-gallery-editor-grid .crmo3045-tile-wrap.drop-after{box-shadow:inset -4px 0 0 #111}
   .crmo3045-tile{position:relative;aspect-ratio:16/9;background:#e5e5e5;border:1px solid rgba(0,0,0,.1);overflow:hidden;cursor:pointer}
-  .crmo3045-tile-media,.crmo3045-lb-media,.crmo3045-thumb img,.crmo3045-thumb video,.crmo3045-stage img,.crmo3045-stage video{width:100%;height:100%;object-fit:cover;display:block}
+  .crmo3045-tile-media,.crmo3045-lb-media,.crmo3045-thumb img,.crmo3045-thumb video,.crmo3045-stage img,.crmo3045-stage video{width:100%;height:100%;object-fit:contain;display:block}
   .crmo3045-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#555;font-size:14px;background:linear-gradient(180deg,#efefef,#dcdcdc)}
   .crmo3045-pencil{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border:none;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(0,0,0,.14);cursor:pointer;font-size:18px}
   .crmo3045-pencil{opacity:1!important;visibility:visible!important;display:block!important}
@@ -2215,7 +2215,7 @@ header{background:#fff !important;border-bottom:1px solid #e6e6e6 !important;}
   .crmo3047-brand-work-item.is-dragging{opacity:.42}
   .crmo3047-brand-work-item.drop-before{box-shadow:inset 4px 0 0 #111}
   .crmo3047-brand-work-thumb{width:100%;height:100%;background:#ececec;overflow:hidden}
-  .crmo3047-brand-work-thumb img,.crmo3047-brand-work-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+  .crmo3047-brand-work-thumb img,.crmo3047-brand-work-thumb video{width:100%;height:100%;object-fit:contain;display:block}
   .crmo3047-brand-work-order{display:none!important}
   .crmo3047-brand-work-empty{padding:14px;border:1px dashed rgba(0,0,0,.18);background:#fafafa;color:#666;font-size:13px;text-align:center;grid-column:1/-1}
   .crmo3047-brand-lightbox-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#222;cursor:pointer;order:3;width:100%;justify-content:flex-end;margin-top:-2px}
