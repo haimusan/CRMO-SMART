@@ -2391,7 +2391,7 @@ header{background:#fff !important;border-bottom:1px solid #e6e6e6 !important;}
   .crmo3047-legal-btn[aria-expanded="true"]{background:#fff}
   .crmo3047-legal-body{margin-top:14px;font-size:calc(var(--fs-body) * 1.10);line-height:1.85}
   .crmo3047-legal-body p{margin:0 0 12px 0}
-  .crmo3047-privacy-panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;z-index:100120}
+  .crmo3047-privacy-panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;z-index:100120;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;box-sizing:border-box}
   .crmo3047-privacy-panel.is-open{display:flex}
   .crmo3047-privacy-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.48)}
   .crmo3047-privacy-card{position:relative;width:min(720px,calc(100vw - 48px));max-height:85vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.22);padding:24px 24px 18px;z-index:1}
@@ -2584,3 +2584,12 @@ header{background:#fff !important;border-bottom:1px solid #e6e6e6 !important;}
 #crmo3047LbView:has(img[src*="/assets/huggies-final/"]) {
   background: #f7f7f7;
 }
+
+/* Persistent contact labels remain visible after text entry. */
+.crmo3047-contact-grid .crmo-contact-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.crmo3047-contact-grid .crmo-contact-field label{font-size:.9em;line-height:1.5}
+.crmo3047-contact-grid .crmo-contact-message-field{grid-column:1/-1}
+.crmo3047-contact-grid :is(input,textarea):focus-visible{outline:3px solid #191919;outline-offset:2px}
+
+.crmo-skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;transform:translateY(-200%);padding:12px 16px;z-index:2147483647;background:#fff;color:#111;border:2px solid #111}
+.crmo-skip:focus{transform:none;outline:3px solid #111;outline-offset:2px}

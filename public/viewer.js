@@ -83,14 +83,15 @@ const lb = document.createElement('dialog');
 lb.className = 'crmo3045-dialog';
 
 lb.id = 'crmo3047Lightbox';
+lb.setAttribute('aria-labelledby', 'crmo3047LbTitle');
 
 lb.innerHTML = `
     <div class="crmo3045-modal">
       <div class="crmo3045-lb-body">
         <div class="crmo3045-lb-view" id="crmo3047LbView">
-          <button class="crmo3045-x" type="button" data-close-lightbox aria-label="Close lightbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-          <button class="crmo3045-lb-arrow crmo3045-lb-prev" type="button" aria-label="Previous tile" id="crmo3047PrevTile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-          <button class="crmo3045-lb-arrow crmo3045-lb-next" type="button" aria-label="Next tile" id="crmo3047NextTile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          <button class="crmo3045-x" type="button" data-close-lightbox aria-label="סגירת הגלריה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          <button class="crmo3045-lb-arrow crmo3045-lb-prev" type="button" aria-label="הפרויקט הקודם" id="crmo3047PrevTile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <button class="crmo3045-lb-arrow crmo3045-lb-next" type="button" aria-label="הפרויקט הבא" id="crmo3047NextTile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
         </div>
         <aside class="crmo3045-lb-side">
           <div class="crmo3045-lb-kicker" id="crmo3047LbMeta"></div>
@@ -116,15 +117,17 @@ const accessibilityDialog=null;
 
 const privacyDialog=null;
 
-const privacyPanel = document.createElement('div');
+const privacyPanel = document.createElement('dialog');
 
 privacyPanel.className = 'crmo3047-privacy-panel';
 
 privacyPanel.id = 'crmo3047PrivacyPanel';
+privacyPanel.setAttribute('aria-label', 'פרטיות ונתונים');
+privacyPanel.setAttribute('dir', 'rtl');
 
 privacyPanel.innerHTML = `
     <div class="crmo3047-privacy-backdrop" data-close-privacy-panel="1"></div>
-    <div class="crmo3047-privacy-card" role="dialog" aria-modal="true" aria-label="פרטיות ונתונים" dir="rtl">
+    <div class="crmo3047-privacy-card">
       <button class="crmo3045-x" type="button" data-close-privacy-panel aria-label="סגירה">✕</button>
       <h3 class="crmo3047-privacy-title" id="crmo3047PrivacyPanelTitle"></h3>
       <p class="crmo3047-privacy-sub" id="crmo3047PrivacyPanelSubtitle"></p>
@@ -1121,8 +1124,8 @@ function renderContactSection(editEnabled) {
         <div class="crmo3047-contact-form-wrap">
           <form action="#" class="crmo3047-contact-form" method="post" onsubmit="return false;">
             <div class="crmo3047-contact-grid">
-              <input placeholder="שם העסק">
-              <input class="crmo3047-contact-select" dir="rtl" name="sector" list="crmo3047SectorList" required placeholder="מה תחום העיסוק שלכם?">
+              <div class="crmo-contact-field"><label for="crmo-contact-business">שם העסק</label><input id="crmo-contact-business" autocomplete="organization" placeholder="שם העסק"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-sector">תחום העיסוק (חובה)</label><input id="crmo-contact-sector" class="crmo3047-contact-select" dir="rtl" name="sector" list="crmo3047SectorList" required placeholder="מה תחום העיסוק שלכם?"></div>
               <datalist id="crmo3047SectorList">
                 <option value="מוצרי צריכה (FMCG)"></option>
                 <option value="קמעונאות / רשתות שיווק"></option>
@@ -1131,7 +1134,7 @@ function renderContactSection(editEnabled) {
                 <option value="תעשייה / B2B"></option>
                 <option value="אחר"></option>
               </datalist>
-              <input class="crmo3047-contact-select" dir="rtl" name="service" list="crmo3047ServiceList" required placeholder="באיזה שירות אתם מעוניינים?">
+              <div class="crmo-contact-field"><label for="crmo-contact-service">השירות המבוקש (חובה)</label><input id="crmo-contact-service" class="crmo3047-contact-select" dir="rtl" name="service" list="crmo3047ServiceList" required placeholder="באיזה שירות אתם מעוניינים?"></div>
               <datalist id="crmo3047ServiceList">
                 <option value="עיצוב פנים מסחרי"></option>
                 <option value="מיתוג וזהות עסקית"></option>
@@ -1140,10 +1143,10 @@ function renderContactSection(editEnabled) {
                 <option value="סטנדים (POP/POS)"></option>
                 <option value="אחר"></option>
               </datalist>
-              <input placeholder="איש קשר">
-              <input dir="ltr" inputmode="tel" type="tel" placeholder="טלפון">
-              <input type="email" placeholder="מייל">
-              <textarea class="autogrow" placeholder="כתבו כאן בקצרה על העסק, האתגר והחזון הנקודתי שלכם."></textarea>
+              <div class="crmo-contact-field"><label for="crmo-contact-person">איש קשר</label><input id="crmo-contact-person" autocomplete="name" placeholder="איש קשר"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-phone">טלפון</label><input id="crmo-contact-phone" autocomplete="tel" dir="ltr" inputmode="tel" type="tel" placeholder="טלפון"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-email">מייל</label><input id="crmo-contact-email" autocomplete="email" type="email" placeholder="מייל"></div>
+              <div class="crmo-contact-field crmo-contact-message-field"><label for="crmo-contact-message">על העסק והפרויקט</label><textarea id="crmo-contact-message" class="autogrow" placeholder="כתבו כאן בקצרה על העסק, האתגר והחזון הנקודתי שלכם."></textarea></div>
             </div>
             <div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">שלח</button></div>
           </form>
@@ -1194,7 +1197,8 @@ function openPrivacyPanel() {
     byId('crmo3047PrivacyPanelTitle').textContent = state.title || '';
     byId('crmo3047PrivacyPanelSubtitle').textContent = state.subtitle || '';
     byId('crmo3047PrivacyPanelBody').textContent = state.body || '';
-    byId('crmo3047PrivacyPanel').classList.add('is-open');
+    privacyPanel.classList.add('is-open');
+    if (!privacyPanel.open) privacyPanel.showModal();
   }
 
 function renderLegalSection(editEnabled) {
@@ -2015,12 +2019,13 @@ function applyWrapper(raw){
  return {galleries,site:siteState};
  }
 
-function closePrivacyPanel() { byId('crmo3047PrivacyPanel')?.classList.remove('is-open'); }
+function closePrivacyPanel() { privacyPanel.close(); }
 
 byId('crmo3047PrevTile').addEventListener('click',()=>shiftTile(-1));
 byId('crmo3047NextTile').addEventListener('click',()=>shiftTile(1));
 lb.querySelector('[data-close-lightbox]').addEventListener('click',()=>lb.close());
 lb.addEventListener('close',()=>document.body.classList.remove('lightbox-open'));
+privacyPanel.addEventListener('close', () => privacyPanel.classList.remove('is-open'));
 privacyPanel.addEventListener('click',e=>{if(e.target.closest('[data-close-privacy-panel]'))closePrivacyPanel();});
 window.addEventListener('keydown',e=>{if(lb.open&&e.key==='ArrowLeft')shiftTile(-1);if(lb.open&&e.key==='ArrowRight')shiftTile(1);});
 window.CRMO_VIEW = {apply:applyWrapper,summary:()=>({galleryIds:galleries.map(g=>g.galleryId),order:getManagerRenderOrder(),tiles:galleries.map(g=>g.tiles.length)})};
