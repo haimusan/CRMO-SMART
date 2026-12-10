@@ -1013,8 +1013,8 @@ function createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled) 
     const hoverDesc = isBrandsGallery ? (brandInteractive ? 'צפיה בפרויקטי המותג' : '') : getPrimaryTileDesc(tile, galleryIndex);
     const hoverLink = prettifyHoverUrl(tile.overlay.link || '');
     card.innerHTML = `
-      ${editEnabled ? `<button class="crmo3045-pencil" type="button" aria-label="Edit tile ${tileIndex + 1} in gallery ${galleryIndex + 1}">✎</button>` : ''}
-      <article class="crmo3045-tile" tabindex="0" aria-label="Gallery ${galleryIndex + 1} tile ${tileIndex + 1}">
+      ${editEnabled ? `<button class="crmo3045-pencil" type="button" aria-label="עריכת ${escape(hoverTitle)}">✎</button>` : ''}
+      <article class="crmo3045-tile" tabindex="0" aria-label="${escape(brandInteractive ? 'פתיחת ' + hoverTitle : hoverTitle)}">
         ${first ? '' : `<div class="crmo3045-fallback">${isBrandsGallery ? 'BRAND' : 'CRMO TILE<br>16:9'}</div>`}
         <div class="crmo3045-hover">
           <div class="crmo3045-hover-title">${escape(hoverTitle)}</div>
@@ -1058,6 +1058,7 @@ function createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled) 
       openLightbox(galleryIndex, tileIndex, 0);
     });
     article.addEventListener('keydown', (e) => {
+      if (e.target !== article) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (!brandInteractive) return;
@@ -2046,3 +2047,4 @@ async function refreshPublicContent(canApply = () => true){
 if(contentSync)void contentSync.check();else void refreshPublicContent();
 
 })();
+
