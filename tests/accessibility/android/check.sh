@@ -20,6 +20,9 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put global hide_error_dialogs 1
 adb shell settings put secure tts_default_synth il.crmo.readercheck
+adb shell cmd package set-home-activity il.crmo.readercheck/.Probe
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher
+adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox || true
 adb shell am start -W -n il.crmo.readercheck/.Probe
 sleep 12
 adb shell settings put secure enabled_accessibility_services com.android.talkback/com.google.android.marvin.talkback.TalkBackService
@@ -34,9 +37,13 @@ done
 adb shell dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | head -c 1200 || true
 adb shell input keyevent KEYCODE_ENTER
 sleep 2
+adb shell am start --activity-single-top -n il.crmo.readercheck/.Probe --es probe open
+sleep 2
 adb shell am start --activity-single-top -n il.crmo.readercheck/.Probe --es probe thumb
 sleep 2
+sleep 3
 adb shell input keyevent KEYCODE_TAB
+sleep 2
 adb shell input keyevent KEYCODE_TAB
 sleep 2
 adb shell uiautomator dump /sdcard/window.xml || true
