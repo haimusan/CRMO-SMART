@@ -8,9 +8,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  try{
  const page=await b.newPage({reducedMotion:'reduce',viewport:{width:1360,height:820}});
  const log=[];
+ const assert=require('node:assert/strict');
  const xdot=(...a)=>execFileSync('xdotool',a,{encoding:'utf8'}).trim();
  await page.goto('https://www.crmo.co.il/',{waitUntil:'domcontentloaded',timeout:80000});
  await page.locator('[data-acc-toggle]').waitFor({timeout:40000});
+ assert.equal(String(await page.evaluate(()=>window.CRMO_CONFIG.release)),'3353');
  const w=xdot('search','--onlyvisible','--name','קריאייטיב').split('\n').pop();
  xdot('windowfocus','--sync',w);
  async function key(k){xdot('key','--clearmodifiers',k);await wait(650)}
@@ -20,7 +22,17 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  await stage('gallery card and opening project',async()=>{await page.getByRole('button',{name:'Vodka Berlin',exact:true}).first().focus();await wait(500);await key('Return')});
  await stage('gallery navigation and return',async()=>{await key('Tab');await key('Escape')});
  await stage('accessibility disclosure and next reading line',async()=>{await page.locator('[data-acc-toggle]').focus();await wait(450);await key('Return');await key('Down');await key('Down')});
+ assert.equal(await page.locator('[data-acc-toggle]').getAttribute('aria-expanded'),'true');
+ await stage('accessibility email link',async()=>{await page.locator('#accessibility a[href^="mailto:"]').focus();await wait(650)});
+ await stage('accessibility telephone link',async()=>{await key('Tab')});
  await stage('contact form label',async()=>{await page.locator('#crmo-contact-person').focus();await wait(500);await key('Tab')});
+ await stage('project image and selected thumbnail',async()=>{
+  const item=page.getByRole('button',{name:/מחסני הנעלה.*ראש העין/}).first();await item.focus();await wait(250);await key('Return');
+  const thumb=page.locator('dialog[open] .crmo3045-thumb').nth(1);await thumb.focus();await wait(400);await key('Return');
+  assert(await thumb.evaluate(e=>e===document.activeElement));
+  const alt=await page.locator('dialog[open] img.crmo3045-lb-media').getAttribute('alt');assert(alt?.includes('מדפי נעליים'));await key('Escape');
+ });
+ assert.equal(log.find(e=>e.label==='gallery navigation and return').focus.tag,'BUTTON');
  console.log(JSON.stringify(log,null,2));if(!log.some(x=>x.speech.some(y=>/[א-ת]/.test(y))))throw Error('No Hebrew speech was recorded from Orca');
  }finally{await b.close()}
 })().catch(e=>{console.error(e.message);process.exitCode=1});
