@@ -555,6 +555,7 @@ const normalizeMedia = (m, galleryIndex, tileIndex, mediaIndex) => ({
     src: String(m?.src || ''),
     title: String(m?.title || ''),
     desc: String(m?.desc || ''),
+    ...(typeof m?.alt === 'string' ? { alt: m.alt } : {}),
     useOwnText: m?.useOwnText === true,
     fileName: String(m?.fileName || m?.name || ''),
     storageBucket: String(m?.storageBucket || ''),
@@ -807,6 +808,7 @@ function buildStructuredTilesState(currentGalleries) {
             src: String(media?.src || ''),
             type: String(media?.type || 'image'),
             title: String(media?.title || ''),
+            ...(typeof media?.alt === 'string' ? { alt: media.alt } : {}),
             desc: String(media?.desc || ''),
             storageBucket: String(media?.storageBucket || ''),
             storagePath: String(media?.storagePath || ''),
@@ -957,7 +959,7 @@ function mediaEl(item, cls = '') {
       el.playsInline = true;
     } else {
       el.src = item.src;
-      el.alt = item.title || '';
+      el.alt = item.alt ?? item.title ?? '';
       el.loading = 'eager';
       el.decoding = 'async';
     }
@@ -1838,7 +1840,8 @@ function renderLightbox() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'crmo3045-thumb' + (idx === activeMediaIndex ? ' active' : '');
-      btn.setAttribute('aria-label', `פריט ${idx + 1} מתוך ${activeMedia.length}${media.title ? ' — ' + media.title : ''}`);
+      const mediaLabel = media.alt ?? media.title;
+      btn.setAttribute('aria-label', `פריט ${idx + 1} מתוך ${activeMedia.length}${mediaLabel ? ' — ' + mediaLabel : ''}`);
       const thumb = mediaEl(media);
       if (thumb) btn.appendChild(thumb);
       btn.addEventListener('click', () => {
