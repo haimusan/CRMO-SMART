@@ -3,8 +3,8 @@
   <uses-permission android:name="android.permission.INTERNET" />
   <application android:label="CRMO Reader Check" android:theme="@android:style/Theme.Material.Light.NoActionBar">
     <activity android:name=".Probe" android:exported="true" />
-    <service android:name=".SpeechObserver" android:label="Test speech output" android:exported="true" android:permission="android.permission.BIND_TEXT_SERVICE">
-      <intent-filter><action android:name="android.intent.action.TTS_SERVICE" /></intent-filter>
+    <service android:name=".SpeechObserver" android:label="Test speech output" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.TTS_SERVICE" /><category android:name="android.intent.category.DEFAULT"/></intent-filter>
       <meta-data android:name="android.speech.tts" android:resource="@xml/tts" />
     </service>
   </application>
