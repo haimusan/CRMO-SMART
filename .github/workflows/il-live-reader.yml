@@ -1,0 +1,44 @@
+name: Check live Israeli site with Orca
+on:
+  push:
+    branches: ['qa/il-live-reader-20261211']
+permissions:
+  contents: read
+jobs:
+  live-reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the screen reader and keyboard test tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq orca at-spi2-core dbus-x11 xvfb xdotool speech-dispatcher speech-dispatcher-espeak-ng pulseaudio
+          mkdir -p "$RUNNER_TEMP/crmo-accessibility"
+          cd "$RUNNER_TEMP/crmo-accessibility"
+          npm install --no-save --ignore-scripts playwright-core@1.55.0
+      - name: Navigate the public site with Orca and record its speech output
+        env:
+          NO_AT_BRIDGE: '0'
+          GTK_MODULES: 'gail:atk-bridge'
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          export NODE_PATH="$RUNNER_TEMP/crmo-accessibility/node_modules"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/crmo-runtime"
+          mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+          xvfb-run -a dbus-run-session -- bash -eu -c '
+            pulseaudio --start --exit-idle-time=-1
+            gsettings set org.gnome.desktop.interface toolkit-accessibility true
+            orca --replace --debug --debug-file="$RUNNER_TEMP/orca-debug.log" >"$RUNNER_TEMP/orca-stderr" 2>&1 &
+            orcapid=$!
+            trap "kill $orcapid 2>/dev/null || true" EXIT
+            sleep 4
+            node tests/accessibility/orca-site.cjs
+          '
+      - name: Show screen reader startup errors when the test fails
+        if: failure()
+        run: |
+          tail -30 "$RUNNER_TEMP/orca-stderr" 2>/dev/null || true
+          grep -E 'SPEECH OUTPUT:|SPEECH:|ERROR' "$RUNNER_TEMP/orca-debug.log" | tail -20 || true
