@@ -282,9 +282,9 @@ function ensureAccessibilitySection(section = {}) {
       sectionId: 'accessibility',
       visible: section.visible !== false,
       toggleLabel: String(section.toggleLabel || '+ הצהרת נגישות'),
-      p1: String(section.p1 || 'Creative Monster פועלת להפוך את התוכן באתר לנגיש עבור כלל המשתמשים, לרבות אנשים עם מוגבלויות. האתר נבנה בהתאם להנחיות WCAG 2.0/2.1 ברמת AA במידת האפשר, ומותאם לשימוש במחשב ובמכשירים ניידים.'),
-      p2: String(section.p2 || 'ניווט מקלדת מלא, היררכיית כותרות תקינה, יחס ניגודיות מספק וטפסים עם תוויות. תמיכה בקוראי מסך נפוצים (NVDA / JAWS) ובדפדפנים מובילים. תמונות כוללות טקסט חלופי היכן שרלוונטי; אנימציות/וידאו – ללא הבהובים מסוכנים.'),
-      p3: String(section.p3 || 'סיוע ומשוב: אם נתקלתם בבעיה או שיש לכם הצעת שיפור, נשמח לדעת ולתקן בהקדם. כתובת מייל: hi@crmo.co.il · טלפון / WhatsApp: 052‑3346374.').replace(/crmo@crmo\.co\.il/gi, 'hi@crmo.co.il')
+      p1: String(section.p1 || "בסטודיו קריאייטיב מונסטר אנחנו פועלים להנגשת האתר לפי תקן ישראלי ת״י 5568 חלק 1 ברמה AA. בתחילת עמוד הבית אפשר לבחור „דילוג לתוכן הראשי” באמצעות המקש Tab ולהפעיל אותו בלחיצה על Enter. לכל שדה בטופס יצירת הקשר יש תווית."),
+      p2: String(section.p2 || "בגלריות יש תצלומים, הדמיות וסרטונים. לחלק מהתמונות יש תיאור מפורט, ובאחרות מופיע רק שם הפרויקט. אם תרצו תיאור של תמונה או מידע על פרויקט בדרך אחרת, אפשר לפנות אלינו ישירות."),
+      p3: String(section.p3 || "כרגע אין קבלת קהל בסטודיו. לפניות נגישות אפשר לכתוב לכתובת hi@crmo.co.il, להתקשר או לשלוח הודעת וואטסאפ למספר 052-3346374. אם נתקלתם בקושי, קישור לעמוד או שם הפרויקט ותיאור קצר יעזרו לנו לטפל בפנייה. עודכן ב־11 בדצמבר 2026.").replace(/crmo@crmo\.co\.il/gi, 'hi@crmo.co.il')
     };
   }
 
@@ -1014,7 +1014,8 @@ function createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled) 
     const hoverLink = prettifyHoverUrl(tile.overlay.link || '');
     card.innerHTML = `
       ${editEnabled ? `<button class="crmo3045-pencil" type="button" aria-label="עריכת ${escape(hoverTitle)}">✎</button>` : ''}
-      <article class="crmo3045-tile" tabindex="0" aria-label="${escape(brandInteractive ? 'פתיחת ' + hoverTitle : hoverTitle)}">
+      <article class="crmo3045-tile" aria-label="${escape(hoverTitle)}">
+        ${brandInteractive ? `<button type="button" class="crmo-card-open" aria-haspopup="dialog" aria-label="${escape(hoverTitle)}"></button>` : ''}
         ${first ? '' : `<div class="crmo3045-fallback">${isBrandsGallery ? 'BRAND' : 'CRMO TILE<br>16:9'}</div>`}
         <div class="crmo3045-hover">
           <div class="crmo3045-hover-title">${escape(hoverTitle)}</div>
@@ -1044,7 +1045,7 @@ function createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled) 
     article.classList.toggle('is-disabled', !brandInteractive);
     if (!brandInteractive) {
       article.setAttribute('aria-disabled', 'true');
-      article.tabIndex = -1;
+
     }
     const hoverLinkEl = card.querySelector('.crmo3045-hover-link');
     hoverLinkEl?.addEventListener('click', (e) => e.stopPropagation());
@@ -1057,14 +1058,7 @@ function createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled) 
       if (!brandInteractive) return;
       openLightbox(galleryIndex, tileIndex, 0);
     });
-    article.addEventListener('keydown', (e) => {
-      if (e.target !== article) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (!brandInteractive) return;
-        openLightbox(galleryIndex, tileIndex, 0);
-      }
-    });
+
     if(!isBrandsGallery && tile.media.length && window.CRMOProjectVotes)card.append(window.CRMOProjectVotes.createControl({projectId:tile.tileId,title:tile.overlay?.title||hoverTitle,galleryId:gallery.galleryId,galleryTitle:gallery.meta?.adminLabelHe||gallery.meta?.title}));
     window.CRMODemo?.decorateCard(card,gallery,tile);
     return card;
@@ -1123,7 +1117,7 @@ function renderContactSection(editEnabled) {
           <p class="crmo3047-contact-desc">${escape(descText)}</p>
         </div>
         <div class="crmo3047-contact-form-wrap">
-          <form action="#" class="crmo3047-contact-form" method="post" onsubmit="return false;">
+          <form class="crmo3047-contact-form">
             <div class="crmo3047-contact-grid">
               <div class="crmo-contact-field"><label for="crmo-contact-business">שם העסק</label><input id="crmo-contact-business" autocomplete="organization" placeholder="שם העסק"></div>
               <div class="crmo-contact-field"><label for="crmo-contact-sector">תחום העיסוק (חובה)</label><input id="crmo-contact-sector" class="crmo3047-contact-select" dir="rtl" name="sector" list="crmo3047SectorList" required placeholder="מה תחום העיסוק שלכם?"></div>
@@ -1149,11 +1143,32 @@ function renderContactSection(editEnabled) {
               <div class="crmo-contact-field"><label for="crmo-contact-email">מייל</label><input id="crmo-contact-email" autocomplete="email" type="email" placeholder="מייל"></div>
               <div class="crmo-contact-field crmo-contact-message-field"><label for="crmo-contact-message">על העסק והפרויקט</label><textarea id="crmo-contact-message" class="autogrow" placeholder="כתבו כאן בקצרה על העסק, האתגר והחזון הנקודתי שלכם."></textarea></div>
             </div>
-            <div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">שלח</button></div>
+            <div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">הכנת פנייה בדוא״ל</button></div>
+            <p role="status" class="crmo-contact-status"></p>
+            <a class="crmo-contact-draft" hidden>פתיחת הטיוטה בתוכנת הדוא״ל</a>
           </form>
         </div>
       </div>
     `;
+    const form = section.querySelector('.crmo3047-contact-form');
+    const draft = form.querySelector('.crmo-contact-draft');
+    const status = form.querySelector('[role="status"]');
+    form.addEventListener('input', () => {
+      draft.hidden = true;
+      draft.removeAttribute('href');
+      status.textContent = '';
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const lines = Array.from(form.querySelectorAll('input, textarea'))
+        .filter(field => field.value.trim())
+        .map(field => field.labels[0].textContent + ' — ' + field.value.trim());
+      draft.href = 'mailto:' + sectionState.email + '?subject=' +
+        encodeURIComponent('פנייה דרך אתר קריאייטיב מונסטר') + '&body=' + encodeURIComponent(lines.join('\n'));
+      draft.hidden = false;
+      status.textContent = 'הטיוטה מוכנה. פתחו אותה כדי לעיין בה ולשלוח מתוכנת הדוא״ל שלכם.';
+      draft.focus();
+    });
     section.querySelector('[data-contact-editor]')?.addEventListener('click', () => void 0);
     galleryStack.appendChild(section);
 
@@ -1212,25 +1227,32 @@ function renderLegalSection(editEnabled) {
       <div class="crmo3047-legal-inner">
         <div class="crmo3047-legal-head">
           <div class="crmo3047-legal-actions">
-            <button class="crmo3047-legal-btn" type="button" data-acc-toggle aria-expanded="false">${escape(accState.toggleLabel)}</button>
+            <button class="crmo3047-legal-btn" type="button" data-acc-toggle aria-controls="crmo-accessibility-body" aria-expanded="false"><span aria-hidden="true">+</span> ${escape(accState.toggleLabel.replace(/^[+−–-]\s*/, ''))}</button>
             <button class="crmo3047-legal-btn" type="button" data-open-privacy>${escape(privState.toggleLabel)}</button>
             ${editEnabled ? `<button class="crmo3045-pencil" type="button" data-accessibility-editor aria-label="עריכת הצהרת נגישות">✎</button>` : ''}
             ${editEnabled ? `<button class="crmo3045-pencil" type="button" data-privacy-editor aria-label="עריכת מדיניות פרטיות">✎</button>` : ''}
           </div>
         </div>
-        <div class="crmo3047-legal-body" data-acc-body hidden>
+        <div class="crmo3047-legal-body" id="crmo-accessibility-body" data-acc-body hidden>
           <p>${escape(accState.p1)}</p>
           <p>${escape(accState.p2)}</p>
           <p>${escape(accState.p3)}</p>
+          <p class="crmo-acc-contact">
+            <a href="mailto:${escape(contactSection.email)}">שליחת דוא״ל לסטודיו</a>
+            <a href="tel:${escape(contactSection.whatsapp.replace(/[^+0-9]/g,''))}">חיוג לסטודיו</a>
+            <a href="${escape(formatWhatsappHref(contactSection.whatsapp))}">הודעה בוואטסאפ</a>
+          </p>
         </div>
       </div>`;
     const accToggle = section.querySelector('[data-acc-toggle]');
     const accBody = section.querySelector('[data-acc-body]');
-    accToggle?.addEventListener('click', () => {
-      const open = accBody.hasAttribute('hidden');
-      if (open) { accBody.removeAttribute('hidden'); accToggle.setAttribute('aria-expanded','true'); }
-      else { accBody.setAttribute('hidden',''); accToggle.setAttribute('aria-expanded','false'); }
-    });
+    function setExpanded(open) {
+      accBody.hidden = !open;
+      accToggle.setAttribute('aria-expanded', String(open));
+      accToggle.querySelector('span').textContent = open ? '−' : '+';
+    }
+    setExpanded(location.hash === '#accessibility');
+    accToggle.addEventListener('click', () => setExpanded(accBody.hidden));
     section.querySelector('[data-open-privacy]')?.addEventListener('click', openPrivacyPanel);
     section.querySelector('[data-accessibility-editor]')?.addEventListener('click', (()=>{}));
     section.querySelector('[data-privacy-editor]')?.addEventListener('click', (()=>{}));
@@ -1703,6 +1725,10 @@ function renderGalleryStack() {
       renderGallery:(g,i)=>renderSingleGallerySection(g,i,canEdit()),renderAll:()=>renderSuperGallerySection(canEdit()),
       renderAbout:()=>renderAboutSection(canEdit()),renderContact:()=>renderContactSection(canEdit()),
       renderFooter:()=>renderFooterSection(canEdit()),renderLegal:()=>renderLegalSection(canEdit())}))return;
+    const pageHeading = document.createElement('h1');
+    pageHeading.className = 'crmo-heading-sr';
+    pageHeading.textContent = document.title;
+    galleryStack.append(pageHeading);
     crmoHomeTileIndexes.clear();
     let firstRenderedSection = true;
     const editEnabled = canEdit();
@@ -1812,10 +1838,15 @@ function renderLightbox() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'crmo3045-thumb' + (idx === activeMediaIndex ? ' active' : '');
-      btn.setAttribute('aria-label', `Media ${idx + 1}`);
+      btn.setAttribute('aria-label', `פריט ${idx + 1} מתוך ${activeMedia.length}${media.title ? ' — ' + media.title : ''}`);
       const thumb = mediaEl(media);
       if (thumb) btn.appendChild(thumb);
-      btn.addEventListener('click', () => { activeMediaIndex = idx; renderLightbox(); });
+      btn.addEventListener('click', () => {
+        const retainFocus = document.activeElement === btn;
+        activeMediaIndex = idx;
+        renderLightbox();
+        if (retainFocus) strip.querySelectorAll('button')[idx]?.focus({preventScroll:true});
+      });
       strip.appendChild(btn);
     });
     const showTileNav = !isBrandTile && gallery.tiles.length > 1;
@@ -2019,6 +2050,13 @@ function applyWrapper(raw){
  }
  return {galleries,site:siteState};
  }
+
+window.addEventListener('hashchange', () => {
+  if (location.hash !== '#accessibility') return;
+  const toggle = document.querySelector('#accessibility [data-acc-toggle]');
+  if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+  toggle?.focus();
+});
 
 function closePrivacyPanel() { privacyPanel.close(); }
 

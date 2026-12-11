@@ -60,6 +60,7 @@
     }
     // Account access remains available independently of gallery navigation.
     const login = nav.querySelector('#login-trigger');
+    addLink('הצהרת נגישות', '/#accessibility');
     if (login) addLink(login.textContent.trim(), login.href, login);
     toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('crmo-menu-open');
@@ -72,9 +73,7 @@
       const tile = card.querySelector('.crmo3045-tile');
       if (!tile || tile.getAttribute('aria-disabled') === 'true' || card.querySelector('.crmo-mobile-caption')) return;
       const title = card.querySelector('.crmo3045-hover-title')?.textContent?.trim() || 'צפייה בפרויקט';
-      tile.setAttribute('role', 'button');
-      tile.setAttribute('aria-label', title);
-      tile.setAttribute('aria-haspopup', 'dialog');
+      const opener = tile.querySelector('.crmo-card-open') || tile;
       const caption = document.createElement('button');
       caption.type = 'button';
       caption.className = 'crmo-mobile-caption';
@@ -89,7 +88,7 @@
         more.setAttribute('aria-hidden', 'true');
         caption.append(more);
       }
-      caption.addEventListener('click', () => tile.click());
+      caption.addEventListener('click', () => opener.click());
       card.append(caption);
     });
 
@@ -124,7 +123,7 @@
     prev.disabled = index === 0;
     next.disabled = index >= items.length - 1;
     status.textContent = (index + 1) + ' / ' + items.length;
-    items.forEach((item,i) => { item.setAttribute('aria-label', 'פריט ' + (i+1) + ' בפרויקט'); item.setAttribute('aria-current', String(i === index)); });
+    items.forEach((item,i) => { item.setAttribute('aria-current', String(i === index)); });
   }
   function moveMedia(delta) {
     const {items,index} = mediaState();
