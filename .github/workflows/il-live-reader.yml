@@ -2,6 +2,7 @@ name: Check live Israeli site with Orca
 on:
   push:
     branches: ['qa/il-live-reader-20261211']
+    paths: ['tests/accessibility/orca-site.cjs']
 permissions:
   contents: read
 jobs:
