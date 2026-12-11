@@ -12,7 +12,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const xdot=(...a)=>execFileSync('xdotool',a,{encoding:'utf8'}).trim();
  await page.goto('https://www.crmo.co.il/',{waitUntil:'domcontentloaded',timeout:80000});
  await page.locator('[data-acc-toggle]').waitFor({timeout:40000});
- assert.equal(String(await page.evaluate(()=>window.CRMO_CONFIG.release)),'3353');
+ assert.equal(String(await page.evaluate(()=>window.CRMO_CONFIG.release)),'3354');
  const w=xdot('search','--onlyvisible','--name','קריאייטיב').split('\n').pop();
  xdot('windowfocus','--sync',w);
  async function key(k){xdot('key','--clearmodifiers',k);await wait(650)}
@@ -55,6 +55,19 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  }
  console.log('Verified HP speech:',spoken.split('\n').find(x=>x.includes('עמדות הדגמה')));
  assert(spoken.includes('עמדות הדגמה')||spoken.includes('ואינטל'), 'Orca did not speak the reviewed exhibit description');
+ await key('Escape');
+ await key('Control_L+0');
+ const initialScale=await page.evaluate(()=>window.devicePixelRatio);
+ for(let i=0;i<6 && await page.evaluate(()=>window.devicePixelRatio)<initialScale*1.95;i++)await key('Control_L+equal');
+ const zoom=await page.evaluate(()=>window.devicePixelRatio)/initialScale;
+ assert(zoom>=1.95,'200 percent browser zoom was not applied: '+zoom);
+ await hp.focus();await key('Return');
+ const largeDialog=page.locator('dialog[open]');
+ await largeDialog.waitFor({timeout:10000});
+ const close=largeDialog.getByRole('button',{name:'סגירת הגלריה'});await close.focus();await key('Return');
+ assert(await hp.evaluate(e=>e===document.activeElement),'Focus did not return at 200 percent zoom');
+ console.log('200 percent browser zoom: project opens and closes, focus returns. Actual scale',zoom);
+ await key('Control_L+0');
  assert.equal(log.find(e=>e.label==='gallery navigation and return').focus.tag,'BUTTON');
  console.log(JSON.stringify(log,null,2));if(!log.some(x=>x.speech.some(y=>/[א-ת]/.test(y))))throw Error('No Hebrew speech was recorded from Orca');
  }finally{await b.close()}

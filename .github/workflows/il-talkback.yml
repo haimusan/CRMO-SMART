@@ -1,0 +1,46 @@
+name: Check Israeli gallery with Android TalkBack
+on:
+  push:
+    branches: ['qa/il-live-reader-20261211']
+    paths: ['tests/accessibility/android/**', '.github/workflows/il-talkback.yml']
+permissions:
+  contents: read
+jobs:
+  android-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+      - name: Build the official open-source TalkBack phone app
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          cd "$RUNNER_TEMP"
+          git init -q talkback
+          cd talkback
+          git fetch --depth=1 https://github.com/google/talkback.git 229212fdf5842191d0a93fc95d9ca1423b346866
+          git checkout -q FETCH_HEAD
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle --no-daemon :assemblePhoneDebug
+      - name: Enable the runner's Android emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash tests/accessibility/android/check.sh

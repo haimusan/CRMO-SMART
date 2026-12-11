@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="il.crmo.readercheck">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="30" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <application android:label="CRMO Reader Check" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <activity android:name=".Probe" android:exported="true" />
+    <service android:name=".SpeechObserver" android:label="Test speech output" android:exported="true" android:permission="android.permission.BIND_TEXT_SERVICE">
+      <intent-filter><action android:name="android.intent.action.TTS_SERVICE" /></intent-filter>
+      <meta-data android:name="android.speech.tts" android:resource="@xml/tts" />
+    </service>
+  </application>
+</manifest>
