@@ -96,7 +96,7 @@ lb.innerHTML = `
         <aside class="crmo3045-lb-side">
           <div class="crmo3045-lb-kicker" id="crmo3047LbMeta"></div>
           <div class="crmo3045-lb-copy">
-            <div class="crmo3045-lb-title" id="crmo3047LbTitle"></div>
+            <h2 class="crmo3045-lb-title" id="crmo3047LbTitle"></h2>
             <div class="crmo3045-lb-desc" id="crmo3047LbDesc"></div>
             <a class="crmo3045-lb-link" id="crmo3047LbLink" hidden target="_blank" rel="noopener"></a>
           </div>
@@ -143,7 +143,16 @@ const byId = (id) => document.getElementById(id);
 
 const escape = (s) => String(s || '').replace(/[&<>\"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function getDefaultGalleryAdminLabelHe(gallery, index = 0) {
+function galleryHeadingName(gallery, title) {
+    const category = getDefaultGalleryAdminLabelHe(gallery);
+    return category && title && !title.includes(category) ? category + ' — ' + title : (title || category);
+  }
+
+  function galleryHeading(gallery, title) {
+    return `<h2 class="crmo3047-gallery-title" aria-label="${escape(galleryHeadingName(gallery, title))}">${escape(title)}</h2>`;
+  }
+
+  function getDefaultGalleryAdminLabelHe(gallery, index = 0) {
     const id = String(gallery?.galleryId || '').trim();
     const label = String(gallery?.meta?.label || '').trim();
     const key = label || id;
@@ -1499,7 +1508,7 @@ function addExpandedLinkIfNeeded(section, id) {
     else parent.appendChild(row);
   }
 
-function renderManagedMasterSection(masterGallery, managerId, editEnabled) { const children = getChildrenForMaster(managerId).filter((child) => isManagerItemVisible(getGalleryLookupId(child))); if (!children.length) return; let activeId = activeManagedMasterIds[managerId] || getGalleryLookupId(children[0]); let activeGallery = children.find((gallery) => getGalleryLookupId(gallery) === activeId) || children[0]; activeManagedMasterIds[managerId] = getGalleryLookupId(activeGallery); const activeGalleryIndex = galleries.findIndex((gallery) => gallery === activeGallery); const section = document.createElement('section'); section.className = 'crmo3047-gallery is-super-gallery'; section.id = managerId; section.dataset.galleryIndex = 'managed-master'; section.innerHTML = `<div class="crmo3047-gallery-head"><div class="crmo3047-gallery-copy"><div class="crmo3047-gallery-title">${escape(getGalleryDisplayCopy(masterGallery).title || getManagerDisplayName(managerId))}</div><div class="crmo3047-gallery-desc">${escape(getGalleryDisplayCopy(masterGallery).desc)}</div></div></div><div class="crmo3047-super-gap"><div class="crmo3047-super-nav" data-super-nav></div><div class="crmo3047-super-body"><div class="crmo3047-super-tools">${editEnabled && activeGalleryIndex >= 0 ? `<button class="crmo3045-btn" type="button" data-managed-gallery-editor>ניהול גלריה</button>` : ``}</div><div class="crmo3045-grid" data-super-grid></div></div></div>`; const nav = section.querySelector('[data-super-nav]'); children.forEach((gallery) => { const gid = getGalleryLookupId(gallery); const btn = document.createElement('button'); btn.type = 'button'; btn.className = `crmo3047-super-btn${gid === activeManagedMasterIds[managerId] ? ' is-active' : ''}`; btn.textContent = String(gallery?.meta?.adminLabelHe || gallery?.meta?.title || gid); btn.addEventListener('click', () => { activeManagedMasterIds[managerId] = gid; renderGalleryStack(); }); nav.appendChild(btn); }); const grid = section.querySelector('[data-super-grid]'); crmoRenderCuratedGrid(grid, section, activeGallery, activeGalleryIndex, editEnabled, managerId); section.querySelector('[data-managed-gallery-editor]')?.addEventListener('click', () => void 0); addExpandedLinkIfNeeded(section, managerId); galleryStack.appendChild(section); }
+function renderManagedMasterSection(masterGallery, managerId, editEnabled) { const children = getChildrenForMaster(managerId).filter((child) => isManagerItemVisible(getGalleryLookupId(child))); if (!children.length) return; let activeId = activeManagedMasterIds[managerId] || getGalleryLookupId(children[0]); let activeGallery = children.find((gallery) => getGalleryLookupId(gallery) === activeId) || children[0]; activeManagedMasterIds[managerId] = getGalleryLookupId(activeGallery); const activeGalleryIndex = galleries.findIndex((gallery) => gallery === activeGallery); const section = document.createElement('section'); section.className = 'crmo3047-gallery is-super-gallery'; section.id = managerId; section.dataset.galleryIndex = 'managed-master'; section.innerHTML = `<div class="crmo3047-gallery-head"><div class="crmo3047-gallery-copy">${galleryHeading(masterGallery, getGalleryDisplayCopy(masterGallery).title || getManagerDisplayName(managerId))}<div class="crmo3047-gallery-desc">${escape(getGalleryDisplayCopy(masterGallery).desc)}</div></div></div><div class="crmo3047-super-gap"><div class="crmo3047-super-nav" data-super-nav></div><div class="crmo3047-super-body"><div class="crmo3047-super-tools">${editEnabled && activeGalleryIndex >= 0 ? `<button class="crmo3045-btn" type="button" data-managed-gallery-editor>ניהול גלריה</button>` : ``}</div><div class="crmo3045-grid" data-super-grid></div></div></div>`; const nav = section.querySelector('[data-super-nav]'); children.forEach((gallery) => { const gid = getGalleryLookupId(gallery); const btn = document.createElement('button'); btn.type = 'button'; btn.className = `crmo3047-super-btn${gid === activeManagedMasterIds[managerId] ? ' is-active' : ''}`; btn.textContent = String(gallery?.meta?.adminLabelHe || gallery?.meta?.title || gid); btn.addEventListener('click', () => { activeManagedMasterIds[managerId] = gid; renderGalleryStack(); }); nav.appendChild(btn); }); const grid = section.querySelector('[data-super-grid]'); crmoRenderCuratedGrid(grid, section, activeGallery, activeGalleryIndex, editEnabled, managerId); section.querySelector('[data-managed-gallery-editor]')?.addEventListener('click', () => void 0); addExpandedLinkIfNeeded(section, managerId); galleryStack.appendChild(section); }
 
 function renderSuperGallerySection(editEnabled) {
     const superSubs = getSuperSubGalleries().filter(g=>editEnabled||g.meta?.visible!==false);
@@ -1519,7 +1528,7 @@ function renderSuperGallerySection(editEnabled) {
     section.innerHTML = `
       <div class="crmo3047-gallery-head">
         <div class="crmo3047-gallery-copy">
-          <div class="crmo3047-gallery-title">${escape(displayCopy(activeGallery).title)}</div>
+          ${galleryHeading(activeGallery, displayCopy(activeGallery).title)}
           <div class="crmo3047-gallery-desc">${escape(displayCopy(activeGallery).desc)}</div>
         </div>
       </div>
@@ -1560,7 +1569,9 @@ function renderSuperGallerySection(editEnabled) {
         }
       }
       const copy = displayCopy(gallery);
-      section.querySelector('.crmo3047-gallery-title').textContent = copy.title;
+      const heading = section.querySelector('.crmo3047-gallery-title');
+      heading.textContent = copy.title;
+      heading.setAttribute('aria-label', galleryHeadingName(gallery, copy.title));
       section.querySelector('.crmo3047-gallery-desc').textContent = copy.desc;
       nav.querySelectorAll('.crmo3047-super-btn').forEach((button) => {
         const selected = button.dataset.galleryId === activeSuperGalleryId;
@@ -1704,7 +1715,7 @@ function renderSingleGallerySection(gallery, galleryIndex, editEnabled) {
       <div class="crmo3047-gallery-head">
         <div class="crmo3047-gallery-copy">
           <div class="crmo3047-gallery-kicker">${escape(isBrandsGallery ? 'our-brands' : (gallery.meta?.label || gallery.galleryId || `gallery-${galleryIndex + 1}`))} · ${Math.min(isBrandsGallery ? ([9,18,27].includes(Number(gallery.meta?.brandLogoCount)) ? Number(gallery.meta.brandLogoCount) : BRANDS_STACK_TILE_LIMIT) : (gallery.meta?.compactCount || 9), visibleTileCount)} shown · ${visibleTileCount} active · ${gallery.tiles.length} total</div>
-          <div class="crmo3047-gallery-title">${escape(getGalleryDisplayCopy(gallery).title || `Gallery ${galleryIndex + 1}`)}</div>
+          ${galleryHeading(gallery, getGalleryDisplayCopy(gallery).title || `Gallery ${galleryIndex + 1}`)}
           <div class="crmo3047-gallery-desc">${escape(getGalleryDisplayCopy(gallery).desc)}</div>
         </div>
         <div class="crmo3047-gallery-tools">
