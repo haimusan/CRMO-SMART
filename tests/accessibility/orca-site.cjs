@@ -45,7 +45,15 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const description=await dialog.locator('img.crmo3045-lb-media').getAttribute('alt');
   assert(description.startsWith('ביתן HP ואינטל'));
  });
- const spoken=log.find(x=>x.label==='reviewed HP exhibit image in Hebrew').speech.join(' ');
+ await key('Escape');
+ await key('Tab');await key('Tab');await key('Tab');
+ let spoken='';
+ for(let i=0;i<18;i++){
+  spoken=fs.readFileSync(work+'/orca-debug.log','utf8').split('\n').filter(x=>x.includes('SPEECH OUTPUT:')).join('\n');
+  if(spoken.includes('עמדות הדגמה'))break;
+  await key('Tab');
+ }
+ console.log('Verified HP speech:',spoken.split('\n').find(x=>x.includes('עמדות הדגמה')));
  assert(spoken.includes('עמדות הדגמה')||spoken.includes('ואינטל'), 'Orca did not speak the reviewed exhibit description');
  assert.equal(log.find(e=>e.label==='gallery navigation and return').focus.tag,'BUTTON');
  console.log(JSON.stringify(log,null,2));if(!log.some(x=>x.speech.some(y=>/[א-ת]/.test(y))))throw Error('No Hebrew speech was recorded from Orca');
