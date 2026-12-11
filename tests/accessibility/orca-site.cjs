@@ -32,6 +32,21 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   assert(await thumb.evaluate(e=>e===document.activeElement));
   const alt=await page.locator('dialog[open] img.crmo3045-lb-media').getAttribute('alt');assert(alt?.includes('מדפי נעליים'));await key('Escape');
  });
+ await page.goto('https://www.crmo.co.il/exhibitions/',{waitUntil:'domcontentloaded'});
+ const hp=page.getByRole('button',{name:'HP',exact:true}).first();
+ await hp.waitFor({timeout:45000});
+ await stage('reviewed HP exhibit image in Hebrew',async()=>{
+  await hp.focus();
+  await key('Return');
+  const dialog=page.locator('dialog[open]');
+  const thumb=dialog.locator('.crmo3045-thumb').first();
+  await thumb.focus();
+  await wait(1500);
+  const description=await dialog.locator('img.crmo3045-lb-media').getAttribute('alt');
+  assert(description.startsWith('ביתן HP ואינטל'));
+ });
+ const spoken=log.find(x=>x.label==='reviewed HP exhibit image in Hebrew').speech.join(' ');
+ assert(spoken.includes('עמדות הדגמה')||spoken.includes('ואינטל'), 'Orca did not speak the reviewed exhibit description');
  assert.equal(log.find(e=>e.label==='gallery navigation and return').focus.tag,'BUTTON');
  console.log(JSON.stringify(log,null,2));if(!log.some(x=>x.speech.some(y=>/[א-ת]/.test(y))))throw Error('No Hebrew speech was recorded from Orca');
  }finally{await b.close()}
