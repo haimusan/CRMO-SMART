@@ -1130,8 +1130,8 @@ function renderContactSection(editEnabled) {
         <div class="crmo3047-contact-form-wrap">
           <form class="crmo3047-contact-form">
             <div class="crmo3047-contact-grid">
-              <div class="crmo-contact-field"><label for="crmo-contact-business">שם העסק</label><input id="crmo-contact-business" autocomplete="organization" placeholder="שם העסק"></div>
-              <div class="crmo-contact-field"><label for="crmo-contact-sector">תחום העיסוק (חובה)</label><input id="crmo-contact-sector" class="crmo3047-contact-select" dir="rtl" name="sector" list="crmo3047SectorList" required placeholder="מה תחום העיסוק שלכם?"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-business">שם העסק</label><input id="crmo-contact-business" maxlength="200" autocomplete="organization" placeholder="שם העסק"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-sector">תחום העיסוק (חובה)</label><input id="crmo-contact-sector" maxlength="180" class="crmo3047-contact-select" dir="rtl" name="sector" list="crmo3047SectorList" required placeholder="מה תחום העיסוק שלכם?"></div>
               <datalist id="crmo3047SectorList">
                 <option value="מוצרי צריכה (FMCG)"></option>
                 <option value="קמעונאות / רשתות שיווק"></option>
@@ -1140,7 +1140,7 @@ function renderContactSection(editEnabled) {
                 <option value="תעשייה / B2B"></option>
                 <option value="אחר"></option>
               </datalist>
-              <div class="crmo-contact-field"><label for="crmo-contact-service">השירות המבוקש (חובה)</label><input id="crmo-contact-service" class="crmo3047-contact-select" dir="rtl" name="service" list="crmo3047ServiceList" required placeholder="באיזה שירות אתם מעוניינים?"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-service">השירות המבוקש (חובה)</label><input id="crmo-contact-service" maxlength="180" class="crmo3047-contact-select" dir="rtl" name="service" list="crmo3047ServiceList" required placeholder="באיזה שירות אתם מעוניינים?"></div>
               <datalist id="crmo3047ServiceList">
                 <option value="עיצוב פנים מסחרי"></option>
                 <option value="מיתוג וזהות עסקית"></option>
@@ -1149,36 +1149,82 @@ function renderContactSection(editEnabled) {
                 <option value="סטנדים (POP/POS)"></option>
                 <option value="אחר"></option>
               </datalist>
-              <div class="crmo-contact-field"><label for="crmo-contact-person">איש קשר</label><input id="crmo-contact-person" autocomplete="name" placeholder="איש קשר"></div>
-              <div class="crmo-contact-field"><label for="crmo-contact-phone">טלפון</label><input id="crmo-contact-phone" autocomplete="tel" dir="ltr" inputmode="tel" type="tel" placeholder="טלפון"></div>
-              <div class="crmo-contact-field"><label for="crmo-contact-email">מייל</label><input id="crmo-contact-email" autocomplete="email" type="email" placeholder="מייל"></div>
-              <div class="crmo-contact-field crmo-contact-message-field"><label for="crmo-contact-message">על העסק והפרויקט</label><textarea id="crmo-contact-message" class="autogrow" placeholder="כתבו כאן בקצרה על העסק, האתגר והחזון הנקודתי שלכם."></textarea></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-person">איש קשר</label><input id="crmo-contact-person" maxlength="150" autocomplete="name" placeholder="איש קשר"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-phone">טלפון (חובה)</label><input id="crmo-contact-phone" maxlength="40" required autocomplete="tel" dir="ltr" inputmode="tel" type="tel" placeholder="טלפון"></div>
+              <div class="crmo-contact-field"><label for="crmo-contact-email">דוא״ל (חובה)</label><input id="crmo-contact-email" maxlength="254" required autocomplete="email" type="email" placeholder="מייל"></div>
+              <div class="crmo-contact-field crmo-contact-message-field"><label for="crmo-contact-message">על העסק והפרויקט</label><textarea id="crmo-contact-message" maxlength="4000" class="autogrow" placeholder="כתבו כאן בקצרה על העסק, האתגר והחזון הנקודתי שלכם."></textarea></div>
             </div>
-            <div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">הכנת פנייה בדוא״ל</button></div>
+            <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="crmo-contact-privacy" style="font-size:14px;color:#555">הפרטים ישמשו אותנו לחזרה אליכם בקשר לפנייה בלבד. <button type="button" data-contact-privacy style="border:0;background:none;text-decoration:underline;color:inherit;cursor:pointer;font:inherit">מדיניות הפרטיות</button></p><div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">שליחת פנייה</button></div>
             <p role="status" class="crmo-contact-status"></p>
-            <a class="crmo-contact-draft" hidden>פתיחת הטיוטה בתוכנת הדוא״ל</a>
-          </form>
+          </form><div class="crmo-contact-confirmation" hidden tabindex="-1" role="status" style="text-align:center;padding:36px 18px"><h2>תודה על פנייתכם!</h2><p>הפרטים התקבלו בהצלחה. נחזור אליכם בהקדם.</p></div>
         </div>
       </div>
     `;
     const form = section.querySelector('.crmo3047-contact-form');
-    const draft = form.querySelector('.crmo-contact-draft');
+    form.querySelector('[data-contact-privacy]').addEventListener('click', openPrivacyPanel);
     const status = form.querySelector('[role="status"]');
+    const submit = form.querySelector('button[type="submit"]');
+    const fields = ['business','sector','service','person','phone','email','message'];
+    const value = name => form.querySelector('#crmo-contact-' + name).value.trim();
+    const phone = form.querySelector('#crmo-contact-phone');
+    let requestId = null, submitting = false;
     form.addEventListener('input', () => {
-      draft.hidden = true;
-      draft.removeAttribute('href');
+      if (submitting) return;
+      requestId = null;
+      phone.setCustomValidity('');
       status.textContent = '';
     });
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      const lines = Array.from(form.querySelectorAll('input, textarea'))
-        .filter(field => field.value.trim())
-        .map(field => field.labels[0].textContent + ' — ' + field.value.trim());
-      draft.href = 'mailto:' + sectionState.email + '?subject=' +
-        encodeURIComponent('פנייה דרך אתר קריאייטיב מונסטר') + '&body=' + encodeURIComponent(lines.join('\n'));
-      draft.hidden = false;
-      status.textContent = 'הטיוטה מוכנה. פתחו אותה כדי לעיין בה ולשלוח מתוכנת הדוא״ל שלכם.';
-      draft.focus();
+      if (submitting) return;
+      const digits = value('phone').replace(/\D/g, '');
+      phone.setCustomValidity(/^[+0-9(). -]+$/.test(value('phone')) && digits.length >= 8 && digits.length <= 15 ? '' : 'יש להזין מספר טלפון תקין.');
+      if (!form.reportValidity()) return;
+      const c = window.CRMO_CONFIG;
+      if (!c?.url || !c?.anonKey) { status.textContent = 'לא ניתן להתחבר כרגע. נסו שוב בהמשך.'; return; }
+      requestId ||= crypto.randomUUID();
+      const payload = Object.fromEntries(fields.map(name => ['p_' + name, value(name)]));
+      Object.assign(payload, {p_request_id:requestId,p_source_path:location.pathname,p_website:form.querySelector('[name="website"]').value});
+      submitting = true;
+      submit.disabled = true;
+      form.setAttribute('aria-busy','true');
+      form.querySelectorAll('input,textarea').forEach(el => el.readOnly = true);
+      status.textContent = 'שולחים את הפרטים…';
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 15000);
+      try {
+        const response = await fetch(c.url + '/rest/v1/rpc/crmo_submit_contact_lead', {
+          method:'POST', headers:{'apikey':c.anonKey,'Content-Type':'application/json'}, body:JSON.stringify(payload),signal:ctl.signal
+        });
+        const result = await response.json();
+        if (!response.ok || result?.ok !== true || result.lead_id !== requestId) {
+          status.textContent = result?.code === 'rate_limited' ? 'נשלחו מספר פניות בזמן קצר. נסו שוב בעוד כמה דקות.' : 'הפנייה לא נקלטה. אנא בדקו את הפרטים ונסו שוב.';
+          return;
+        }
+        const resultId = result.lead_id;
+        const isTest = result.is_test === true;
+        form.reset();
+        form.hidden = true;
+        const confirmation = section.querySelector('.crmo-contact-confirmation');
+        confirmation.hidden = false;
+        confirmation.focus();
+        if (['https://www.crmo.co.il','https://crmo.co.il'].includes(location.origin)) {
+          try {
+            sessionStorage.setItem('crmo-contact-receipt', JSON.stringify({id:resultId,isTest,at:Date.now()}));
+            location.assign('/thank-you/');
+          } catch {
+            if (!isTest && result.created) (window.dataLayer ||= []).push({event:'crmo_lead_received',lead_id:resultId});
+          }
+        }
+      } catch {
+        status.textContent = 'לא ניתן היה לאשר את קבלת הפנייה. הפרטים נשמרו בטופס; נסו שוב.';
+      } finally {
+        clearTimeout(timer);
+        submitting = false;
+        submit.disabled = false;
+        form.removeAttribute('aria-busy');
+        form.querySelectorAll('input,textarea').forEach(el => el.readOnly = false);
+      }
     });
     section.querySelector('[data-contact-editor]')?.addEventListener('click', () => void 0);
     galleryStack.appendChild(section);
