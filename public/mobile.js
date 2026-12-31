@@ -55,13 +55,12 @@
         addLink(title, window.CRMO_ROUTES.href(id));
       });
     } else {
-      nav.querySelectorAll('a:not(.logo):not(#crmo-user-indicator)').forEach(original =>
+      nav.querySelectorAll('a:not(.logo)').forEach(original =>
         addLink(original.textContent.trim(), original.href, original));
     }
-    // Account access remains available independently of gallery navigation.
-    const login = nav.querySelector('#login-trigger');
+
     addLink('הצהרת נגישות', '/#accessibility');
-    if (login) addLink(login.textContent.trim(), login.href, login);
+
     toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('crmo-menu-open');
     menu.showModal();

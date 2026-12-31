@@ -14,6 +14,6 @@ test('every public entry and admin load the shared display contract',()=>{
  const displayContractAsset = new RegExp('public/display-contract\\.js\\?v=' + configuredRelease);
  for(const file of ['index.html','exhibitions/index.html','pos/chosen/index.html'])assert.match(fs.readFileSync(file,'utf8'),displayContractAsset);
  const admin=fs.readFileSync('admin/index.html','utf8');
- assert.match(admin,/location\.replace/);
+ assert.match(admin,displayContractAsset);assert.match(admin,/admin\/access\.js/);assert.doesNotMatch(admin,/location\.replace/);
  assert.doesNotMatch(admin,/public\/admin-loader\.js/);
 });

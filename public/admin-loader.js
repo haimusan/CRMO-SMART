@@ -10,10 +10,9 @@
   if(!bridge)throw Error('לא ניתן לטעון את מנגנון ההתחברות.');
   await bridge.ready;
   if(!bridge.isLoggedIn()){
-   const url=new URL('index.html',window.CRMO_ROOT_URL);url.searchParams.set('login','1');
-   location.replace(url.href);return;
+   location.replace('/admin/');return;
   }
-  if(!bridge.canManage())throw Error('לחשבון המחובר אין הרשאת ניהול.');
+  if(!bridge.canManage()||bridge.getRole()!=='owner')throw Error('לחשבון המחובר אין הרשאת ניהול.');
   status.textContent='טוען את גרסת הניהול האחרונה…';
   const client=bridge.getSupabaseClient();
   // The mutable manifest must not be served from a previous browser/CDN cache.
@@ -297,6 +296,11 @@ ${bootMarker}`);
 
   // Release files can contain obsolete admin chrome. Normalize it on every load.
   const editorDocument=new DOMParser().parseFromString(html,'text/html');
+  editorDocument.querySelectorAll('#crmo-user-indicator').forEach(node=>node.remove());
+  const privateSprint=editorDocument.getElementById('login-trigger');
+  if(privateSprint){privateSprint.textContent='SPRINT';privateSprint.title='SPRINT';privateSprint.removeAttribute('aria-controls');}
+  const adminBase=editorDocument.querySelector('base');
+  if(adminBase)adminBase.href=new URL('admin/',window.CRMO_ROOT_URL).href;
   editorDocument.title='CRMO | sales oriented design';
   // The private editor creates dialogs at runtime, so add the new fields after it boots.
   const editorFeaturesScript=editorDocument.createElement('script');
@@ -549,6 +553,19 @@ ${bootMarker}`);
           window.addEventListener('crmo:permissions',toggleInbox);button.addEventListener('click',toggleInbox);
           row.append(quick);toggleInbox();
         }
+        const signout=document.createElement('button');signout.id='crmoOwnerSignOut';signout.type='button';signout.textContent='התנתקות';
+        signout.style.cssText='cursor:pointer;border:0;background:transparent;color:#252329;text-decoration:underline;padding:6px';
+        signout.onclick=async()=>{
+          signout.disabled=true;
+          try{
+            const client=window.CRMOAuthBridge?.getSupabaseClient?.();
+            if(!client)throw Error('auth');
+            const result=await client.auth.signOut({scope:'local'});
+            if(result?.error)throw result.error;
+            location.replace('/admin/');
+          }catch{signout.disabled=false;signout.textContent='התנתקות נכשלה · נסו שוב';}
+        };
+        row.append(signout);
         panel.prepend(row);
       }
       document.querySelectorAll('button[data-gallery-editor],button[data-managed-gallery-editor]').forEach(button=>{

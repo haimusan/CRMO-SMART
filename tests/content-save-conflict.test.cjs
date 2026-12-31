@@ -37,7 +37,7 @@ test('loader replaces legacy blind write and tracks the loaded cloud revision',a
  context.crypto=require('node:crypto').webcrypto;context.Uint8Array=Uint8Array;context.TextDecoder=TextDecoder;
  context.fetch=async()=>({ok:true,json:async()=>manifest});
  context.window.CRMOAuthBridge={
-  ready:Promise.resolve(),isLoggedIn:()=>true,canManage:()=>true,
+  ready:Promise.resolve(),isLoggedIn:()=>true,canManage:()=>true,getRole:()=>'owner',
   getSupabaseClient:()=>({
    auth:{getSession:async()=>({data:{session:{access_token:'test'}}})},
    storage:{from:()=>({download:async()=>({data:new Blob([bytes])})})}

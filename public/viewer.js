@@ -1412,7 +1412,11 @@ function getManagerItem(id) { const manager = normalizeGalleryManagerState(galle
 
 function getCurrentViewMode() { return getAboutDisplayMode(); }
 
-function isManagerItemVisible(id) { const item = getManagerItem(id); if (item.visible === false) return false; const mode = getCurrentViewMode(); if (mode === 'mobile' && item.visibleMobile === false) return false; if (mode === 'desktop' && item.visibleDesktop === false) return false; return true; }
+function isManagerItemVisible(id) {
+  if (canEdit()) return true;
+  const meta = findGalleryByManagerId(id)?.meta;
+  if (meta?.visible === false || meta?.published === false || meta?.unpublished === true) return false;
+  const item = getManagerItem(id); if (item.visible === false) return false; const mode = getCurrentViewMode(); if (mode === 'mobile' && item.visibleMobile === false) return false; if (mode === 'desktop' && item.visibleDesktop === false) return false; return true; }
 
 function findGalleryByManagerId(id) { return galleries.find((gallery) => getGalleryLookupId(gallery) === id || String(gallery?.galleryId || '') === id) || null; }
 

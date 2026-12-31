@@ -1,14 +1,45 @@
 <!doctype html>
-<html lang="he" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>CRMO | sales oriented design</title>
-  <meta http-equiv="refresh" content="0;url=../">
-  <script>location.replace(new URL('../', location.href).href);</script>
-</head>
-<body><p>מעביר לאתר CRMO… <a href="../">חזרה לאתר</a></p></body>
-</html>
-
-
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>CRMO | sales oriented design</title>
+<link rel="icon" href="/assets/studio/logo/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:#1f1e21;font:16px/1.55 Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:18px}
+main{width:min(410px,100%);padding:clamp(24px,6vw,40px);background:white;border-radius:24px;box-shadow:0 8px 48px #2721190a}
+img{display:block;width:158px;max-width:100%;margin:0 0 32px auto}h1{font-size:27px;letter-spacing:-.6px;margin:0 0 15px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,button{font:inherit;color:inherit}input{width:100%;padding:11px 14px;border:1px solid #a9a7a7;border-radius:10px;background:white}
+button{background:none;border:none;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+button[type=submit]{background:#201e20;color:white;border-radius:28px;text-decoration:none;width:100%;font-weight:bold;margin:22px 0 8px;padding:13px}
+button:disabled{opacity:.65;cursor:wait}button:hover{color:#b51322}button[type=submit]:hover{background:#bd1521;color:white}a{color:inherit}#admin-status{margin:0;color:#72232c;font-size:15px}
+footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-top:24px;color:#625e5e;border-top:1px solid #eae8e6;padding-top:18px}
+[hidden]{display:none!important}
+</style>
+<script src="/public/config.js?v=3369-display-parity"></script>
+<script src="/public/display-contract.js?v=3369"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script defer src="/admin/access.js?v=3369"></script>
+</head><body>
+<main><img src="/assets/studio/logo/logo.svg" alt="Creative Monster">
+<h1 id="title">כניסה לניהול האתר</h1>
+<p role="status" id="admin-status" aria-live="polite">בודקים את החיבור…</p>
+<form id="login" hidden method="post">
+<label for="email">דוא״ל</label><input id="email" type="email" dir="ltr" autocomplete="username" required>
+<label for="password">סיסמה</label><input id="password" type="password" dir="ltr" autocomplete="current-password" required>
+<button type="submit">כניסה לניהול</button>
+<button type="button" id="forgot">שכחת את הסיסמה?</button>
+</form>
+<form id="recover" hidden method="post">
+<label for="address">דוא״ל לשחזור</label><input id="address" type="email" dir="ltr" autocomplete="username" required>
+<button type="submit">שליחת קישור לשחזור</button><button id="back" type="button">חזרה לכניסה</button>
+</form>
+<form id="change" hidden method="post">
+<label for="newpass">סיסמה חדשה בת 12 תווים לפחות</label><input id="newpass" dir="ltr" type="password" autocomplete="new-password" required minlength="12">
+<label for="repeat">אימות הסיסמה החדשה</label><input id="repeat" dir="ltr" type="password" autocomplete="new-password" required minlength="12">
+<button type="submit">שמירת הסיסמה</button>
+</form>
+<button type="button" id="exit" hidden>התנתקות</button>
+<footer><a href="/">חזרה לאתר</a><span id="version" dir="ltr"></span></footer>
+</main></body></html>
