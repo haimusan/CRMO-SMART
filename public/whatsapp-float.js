@@ -11,6 +11,7 @@
     #crmo-whatsapp-float:focus-visible{outline:3px solid #111;outline-offset:4px;box-shadow:0 0 0 4px #fff}
     body.lightbox-open #crmo-whatsapp-float,body.crmo-menu-open #crmo-whatsapp-float{visibility:hidden}
     @media(max-width:900px){#crmo-whatsapp-float{width:48px;height:48px;padding:11px;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+    @media(max-width:860px){body:has(nav.bar:not(.away) a.wa) #crmo-whatsapp-float{display:none}}
     @media print{#crmo-whatsapp-float{display:none}}
   `;
   document.head.append(style);
@@ -30,12 +31,29 @@
     placementPending = false;
     link.style.removeProperty('bottom');
     const box = link.getBoundingClientRect();
+    if (!box.width) return;
     let top = box.top;
     for (const footer of document.querySelectorAll('footer,.crmo3047-footer,.crmo3047-legal')) {
       const rect = footer.getBoundingClientRect();
       if (rect.width && rect.height && rect.top < box.bottom + 12 && rect.bottom > box.top && rect.left < box.right + 8 && rect.right > box.left - 8)
         top = Math.min(top, rect.top - box.height - 12);
     }
+    // Move clear of visible controls, including the lead form and the thank-you CTA.
+    const floor = Math.max(16, innerHeight - box.bottom);
+    const controls = Array.from(document.querySelectorAll('form input, form textarea, form select, form button, form label, #lead p, #lead h2, a.btn, a.pill, summary, footer a, .crmo3047-footer a, .crmo3047-legal a'))
+      .map(el => el.getBoundingClientRect())
+      .filter(r => r.height && r.width && r.left < box.right + 6 && r.right > box.left - 6 && r.bottom > 0 && r.top < innerHeight)
+      .sort((a,b) => b.top - a.top);
+    const available = start => {
+      let y = start;
+      for (const rect of controls) {
+        if (rect.top < y + box.height + 6 && rect.bottom > y - 6) y = rect.top - box.height - 6;
+      }
+      return y;
+    };
+    top = available(top);
+    if (top < floor) top = available(box.top);
+    if (top < floor) top = floor;
     if (top < box.top) link.style.bottom = `${innerHeight - Math.max(16, top) - box.height}px`;
   };
   const schedulePlacement = () => {
@@ -44,10 +62,12 @@
   addEventListener('scroll', schedulePlacement, {passive:true});
   addEventListener('resize', schedulePlacement, {passive:true});
   const syncDestination = () => {
-    const contactLink = document.querySelector('.crmo3047-contact-phone a[href^="https://wa.me/"]');
+    const contactLink = document.querySelector('#waLink[href^="https://wa.me/972523346374"],a.btn.wa[href^="https://wa.me/972523346374"],.crmo3047-contact-phone a[href^="https://wa.me/"]');
     if (contactLink && link.href !== contactLink.href) link.href = contactLink.href;
     schedulePlacement();
   };
+  const bar = document.querySelector('nav.bar');
+  if (bar) new MutationObserver(schedulePlacement).observe(bar, {attributes:true,attributeFilter:['class']});
   syncDestination();
   // Content is hydrated/replaced asynchronously. Keep the existing contact
   // destination authoritative without fetching a second dataset.
