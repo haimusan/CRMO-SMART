@@ -538,7 +538,18 @@ ${bootMarker}`);
           button.textContent=closed?'לוח ניהול +':'סגור לוח ניהול −';
           button.setAttribute('aria-expanded',String(!closed));
         });
-        const releaseBadge=document.createElement('span');releaseBadge.className='crmo-admin-release-badge';releaseBadge.style.cssText='margin-inline:10px;font:11px Arial,sans-serif';releaseBadge.textContent='CRMO_v'+window.CRMO_CONFIG.release;row.append(button,releaseBadge);panel.prepend(row);
+        const releaseBadge=document.createElement('span');releaseBadge.className='crmo-admin-release-badge';releaseBadge.style.cssText='margin-inline:10px;font:11px Arial,sans-serif';releaseBadge.textContent='CRMO_v'+window.CRMO_CONFIG.release;row.append(button,releaseBadge);
+        const inbox=document.getElementById('crmoLeads');
+        if(inbox){
+          const quick=document.createElement('button');quick.type='button';quick.id='crmoOpenLeads';
+          quick.textContent='לידים';quick.setAttribute('aria-haspopup','dialog');
+          quick.style.cssText='cursor:pointer;background:#fff;color:#18151b;border:1px solid #cdc9cf;border-radius:18px;padding:5px 14px;font-weight:bold';
+          quick.onclick=()=>inbox.click();
+          const toggleInbox=()=>{quick.hidden=!window.CRMOPermissions?.canEdit()||!panel.classList.contains('crmo-ux-collapsed')};
+          window.addEventListener('crmo:permissions',toggleInbox);button.addEventListener('click',toggleInbox);
+          row.append(quick);toggleInbox();
+        }
+        panel.prepend(row);
       }
       document.querySelectorAll('button[data-gallery-editor],button[data-managed-gallery-editor]').forEach(button=>{
         button.setAttribute('aria-label','עריכת הגלריה');

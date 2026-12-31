@@ -1,0 +1,15 @@
+(()=>{
+ const topics=[{"slug":"store","name":"עיצוב חנויות","title":"בראשית · חנות תכשיטים","src":"/assets/portfolio/bereshit/bereshit-interior-warm-20261026.webp","alt":"חנות תכשיטים עם נישות מקומרות מוארות, ויטרינות זכוכית ודלפק מכירה שלידו מוכרת ושתי לקוחות","path":"/store-design/","url":"/stores/"},{"slug":"exhibition","name":"עיצוב ביתנים לתערוכות","title":"אסם־נסטלה · תערוכת ישראפוד","src":"/assets/portfolio/web-optimized/fb824265dc46acfc1debd04f.webp","alt":"ביתן אסם־נסטלה בתערוכת ישראפוד, עם משאית אוכל לבנה, עגלת טעימות ושולחנות ישיבה","path":"/exhibition-design/","url":"/exhibitions/"},{"slug":"bakery","name":"עיצוב מאפיות","title":"מאפיות אריאל · עיצוב פנים","src":"/assets/portfolio/web-optimized/ariel-interior-enhanced-16x9-12d0b69f9bc1.webp","alt":"פנים מאפיות אריאל עם מדפי לחם, דלפק צהוב ודיוקנאות של אופים מתחת לתקרה","path":"/bakery-design/","url":"/bakeries/"},{"slug":"pos","name":"עיצוב נקודות מכירה","title":"וודקה ברלין · מתקן תצוגה","src":"/assets/portfolio/vodka-berlin/vodka-berlin-award-full-latest-20261026.webp","alt":"סטנד Vodka Berlin שחור שנראה מתפתל, לצד הכיתוב זוכה פרס כוכב ישראל 2013","path":"/pos-design/","url":"/pos/"},{"slug":"kiosk","name":"עיצוב דוכנים בקניונים","title":"עמנואל · דוכן בקניון","src":"/assets/portfolio/emanuel/emanuel-mall-20261026.webp","alt":"דוכן Emanuel לבן בקניון עם נישות מוארות לתיקים, מוכר וקונים","path":"/kiosk-design/","url":"/stores/"},{"slug":"supermarket","name":"עיצוב סופרמרקטים","title":"קרלסברג · תצוגה ברשת מזון","src":"/assets/portfolio/selection-2026-11-30/carlsberg-football-floor-disc.webp","alt":"מתקני Carlsberg ירוקים במעבר של סופר, בין מקררים ומדפים","path":"/supermarket-design/","url":"/retail-pos/"}];
+ const link=function link(t){return '<a href="'+t.url+'"><div class="thumb"><img src="'+t.src+'" width="640" height="360" alt="'+t.alt+'"></div><div class="caption"><span>'+t.name+'</span><b aria-hidden="true">←</b></div></a>'};
+ const get=id=>document.getElementById(id);
+ let receipt;
+ try{receipt=JSON.parse(sessionStorage.getItem('crmo-contact-receipt')||'null')}catch{}
+ if(!receipt||!/^[0-9a-f-]{36}$/i.test(receipt.id)||!(Date.now()-receipt.at>=0&&Date.now()-receipt.at<300000))return;
+ const matched=topics.find(t=>t.path===receipt.source), t=matched||topics[0];
+ get('heroImg').src=t.src;get('heroImg').alt=t.alt;get('heroText').textContent=t.title;
+ const choices=topics.filter(x=>x.url!==t.url).slice(0,3);
+ get('workLinks').innerHTML=choices.map(link).join('');
+ get('nextLink').textContent=matched?'לעבודות בתחום':'לאתר הסטודיו';get('nextLink').href=matched?t.url:'/';
+ const intro=matched?'שלום, השארתי באתר פנייה בנושא '+t.name+'. אשמח להמשיך את השיחה כאן.':'שלום, השארתי פנייה באתר ואשמח להמשיך את השיחה כאן.';
+ get('waLink').href='https://wa.me/972523346374?text='+encodeURIComponent(intro);
+})();

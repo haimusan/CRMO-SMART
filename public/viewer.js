@@ -1154,7 +1154,7 @@ function renderContactSection(editEnabled) {
               <div class="crmo-contact-field"><label for="crmo-contact-email">דוא״ל (חובה)</label><input id="crmo-contact-email" maxlength="254" required autocomplete="email" type="email" placeholder="מייל"></div>
               <div class="crmo-contact-field crmo-contact-message-field"><label for="crmo-contact-message">על העסק והפרויקט</label><textarea id="crmo-contact-message" maxlength="4000" class="autogrow" placeholder="כתבו כאן בקצרה על העסק, האתגר והחזון הנקודתי שלכם."></textarea></div>
             </div>
-            <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="crmo-contact-privacy" style="font-size:14px;color:#555">הפרטים ישמשו אותנו לחזרה אליכם בקשר לפנייה בלבד. <button type="button" data-contact-privacy style="border:0;background:none;text-decoration:underline;color:inherit;cursor:pointer;font:inherit">מדיניות הפרטיות</button></p><div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">שליחת פנייה</button></div>
+            <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="crmo-contact-privacy" style="font-size:14px;color:#555">נשתמש בפרטים כדי לחזור אליכם. לצורך מדידת הפרסום נשמור עם הפנייה גם את עמוד הכניסה ונתוני מקור המודעה, אם קיימים. <button type="button" data-contact-privacy style="border:0;background:none;text-decoration:underline;color:inherit;cursor:pointer;font:inherit">מדיניות הפרטיות</button></p><div class="crmo3047-contact-actions"><button class="crmo3047-contact-submit" type="submit">שליחת פנייה</button></div>
             <p role="status" class="crmo-contact-status"></p>
           </form><div class="crmo-contact-confirmation" hidden tabindex="-1" role="status" style="text-align:center;padding:36px 18px"><h2>תודה על פנייתכם!</h2><p>הפרטים התקבלו בהצלחה. נחזור אליכם בהקדם.</p></div>
         </div>
@@ -1184,7 +1184,7 @@ function renderContactSection(editEnabled) {
       if (!c?.url || !c?.anonKey) { status.textContent = 'לא ניתן להתחבר כרגע. נסו שוב בהמשך.'; return; }
       requestId ||= crypto.randomUUID();
       const payload = Object.fromEntries(fields.map(name => ['p_' + name, value(name)]));
-      Object.assign(payload, {p_request_id:requestId,p_source_path:location.pathname,p_website:form.querySelector('[name="website"]').value});
+      Object.assign(payload, {p_request_id:requestId,p_attribution:window.CRMOLeadOrigin?.()||{},p_source_path:location.pathname,p_website:form.querySelector('[name="website"]').value});
       submitting = true;
       submit.disabled = true;
       form.setAttribute('aria-busy','true');
@@ -1210,7 +1210,7 @@ function renderContactSection(editEnabled) {
         confirmation.focus();
         if (['https://www.crmo.co.il','https://crmo.co.il'].includes(location.origin)) {
           try {
-            sessionStorage.setItem('crmo-contact-receipt', JSON.stringify({id:resultId,isTest,at:Date.now()}));
+            sessionStorage.setItem('crmo-contact-receipt', JSON.stringify({id:resultId,isTest,at:Date.now(),source:location.pathname}));
             location.assign('/thank-you/');
           } catch {
             if (!isTest && result.created) (window.dataLayer ||= []).push({event:'crmo_lead_received',lead_id:resultId});
@@ -1269,7 +1269,7 @@ function openPrivacyPanel() {
     const state = (privacyDialog && privacyDialog.open && privacyEditorDraft) ? ensurePrivacySection(privacyEditorDraft) : ensurePrivacySection(privacySection);
     byId('crmo3047PrivacyPanelTitle').textContent = state.title || '';
     byId('crmo3047PrivacyPanelSubtitle').textContent = state.subtitle || '';
-    byId('crmo3047PrivacyPanelBody').textContent = state.body || '';
+    byId('crmo3047PrivacyPanelBody').textContent = (state.body || '')+'\n\nעם הפנייה נשמרים עמוד המקור ונתוני ההגעה הזמינים בקישור, לרבות מזהי קליק ומודעה, קמפיין, מילת מפתח וסוג המכשיר. הנתונים משמשים לטיפול בפנייה ולמדידת הפרסום. לפרטים ניתן לפנות אלינו בכתובת hi@crmo.co.il.';
     privacyPanel.classList.add('is-open');
     if (!privacyPanel.open) privacyPanel.showModal();
   }
