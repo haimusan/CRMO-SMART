@@ -1881,6 +1881,7 @@ function renderLightbox() {
     byId('crmo3047LbDesc').textContent = isBrandTile ? (brandItem?.desc || ' ') : (getPrimaryTileDesc(tile, activeGalleryIndex, activeMediaIndex) || ' ');
     const link = byId('crmo3047LbLink');
     const rawLink = isBrandTile ? (brandItem?.link || '') : (tile.overlay.link || '');
+    const story = window.CRMOStoryFor?.(isBrandTile ? null : tile);
     const prettyLink = prettifyHoverUrl(rawLink);
     const showLink = isBrandTile ? (!!prettyLink && brandItem?.showLink !== false) : (!!prettyLink && tile.display?.showLinkInTile !== false);
     if (showLink) {
@@ -1895,6 +1896,14 @@ function renderLightbox() {
       link.removeAttribute('target');
       link.removeAttribute('rel');
       link.textContent = '';
+    }
+    document.getElementById('crmo-case-in-project')?.remove();
+    if(story){
+      const internal=showLink && (link.pathname.startsWith('/projects/') || link.pathname==='/lindor.html');
+      const action=internal || !showLink ? link : document.createElement('a');
+      if(action!==link){action.id='crmo-case-in-project';action.className=link.className;link.before(action)}
+      action.hidden=false;action.href=story;action.target='_self';action.rel='';
+      action.textContent='לסיפור הפרויקט המלא';
     }
     strip.innerHTML = '';
     strip.hidden = activeMedia.length <= 1;

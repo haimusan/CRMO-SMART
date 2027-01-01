@@ -1,20 +1,48 @@
 /* Approved public services and request-only consultation. */
 (()=>{'use strict';
- const icon=(n)=>`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="${['M10 54V20h44v34M7 20l7-10h36l7 10M23 54V34h18v20M15 27h7m20 0h7','M8 52h48M13 52V23h38v29M9 23l7-12h32l7 12M22 31h20v13H22z','M8 54V13h48v41M8 21h48M17 54V31h30v23M24 13V7m16 6V7','M12 50V13h40v37M20 22h24m-24 9h17M22 54l10-11 10 11'][n]}"/></svg>`;
- function book(){document.querySelector('#crmo-consultation-dialog')?.showModal()}
- const section=document.createElement('section');section.className='crmo-services';section.id='services';
- section.innerHTML=`<div class="service-heading"><p class="service-eyebrow">מהרעיון ועד לנקודת המפגש</p><h2>השירותים שלנו</h2><p>מתכננים את המקום שבו המותג פוגש אנשים.</p></div><div class="service-grid">${[
- ['חנויות וחללי מסחר','חלל, מסלול לקוח ותצוגה שעובדים יחד.','/store-design/','לעיצוב חנויות'],
- ['דוכנים ופופ־אפים','נוכחות מדויקת גם בשטח קטן.','/kiosk-design/','לעיצוב דוכנים'],
- ['ביתנים לתערוכות','רעיון ברור, חלל מזמין ותכנון לפרטים.','/exhibition-design/','לביתנים ותערוכות'],
- ['ייעוץ אצלכם בחנות','מבט מקצועי על המקום הקיים ועל האפשרויות לשפר אותו.','#crmo-consultation-dialog','לתיאום ייעוץ']
- ].map((x,i)=>`<article>${icon(i)}<h3>${x[0]}</h3><p>${x[1]}</p><a href="${x[2]}" ${i===3?'data-book-consultation':''}>${x[3]} <span aria-hidden="true">←</span></a></article>`).join('')}</div><div class="service-how"><div><p class="service-eyebrow">dream. define. deliver.</p><h2>איך זה עובד</h2></div><ol>${[
- ['מקשיבים ומגדירים','מכירים את העסק, המקום, הקהל והתקציב.'],['מפתחים כיוון','מחברים את האתגר לרעיון ולשפה חזותית.'],['מתכננים לפרטים','מגבשים פריסה, חומרים ותכנון לייצור בהתאם להיקף הפרויקט.'],['מלווים ליישום','מעבירים את התכנון ותומכים ביישום בהתאם להיקף שסוכם.']
+const drawings=[
+  // Shopfront with glazed entrance, hanging rail and two display plinths.
+  ['M8 29 69 18 91 28 30 40Z M8 29v48l22 11 61-13V28M30 40v48M8 42l22 11 61-13M14 45v29l10 5V50M37 52v29l47-10V42M62 47v28M67 46v28M71 58v7M41 70l16-4v10M46 68v-7h7v6M76 54l5-6M76 61l5-6',
+   'M30 40 91 28v12L30 53Z','M38 44 57 40M38 47l11-2'],
+  // Island kiosk, floating fascia, point of sale and display shelves.
+  ['M6 65 54 78l40-19v12L54 91 6 77ZM54 78v13M6 65l19-9M74 54l20 5M18 61V27m8 31V29m58-3v29M14 24 54 34l34-14-39-9Z M14 24v9l40 10 34-14v-9M54 34v9M31 59l25 6 19-9-25-6Z M31 59v8l25 6 19-9v-8M56 65v8M41 54v-9l10 2v8M45 56l10 2M70 40v11M65 42v10M77 37v15',
+   'M14 24 54 34l34-14v9L54 43 14 33Z','M26 30l15 4M58 36l12-5'],
+  // Trade stand with cantilevered header, tall back wall and central welcome desk.
+  ['M5 72 57 89 96 68 43 53Z M12 68V23L46 9 90 21v48M46 9v46M18 64V32l22-9v29l-22 12M23 54l11-13m-3 11 6-7M86 66V34L46 23M12 23l47 13 31-15M59 36v10l31-15M12 33l47 13M77 38v23L54 55V45M38 66l13-7 19 5-14 8Z M38 66v8l18 6 14-8v-8M56 72v8M15 33v35M59 47v10',
+   'M12 23 59 36 90 21v10L59 46 12 33Z','M22 30l16 4M64 38l10-5'],
+  // Store survey plan, pencil and dimension ticks.
+  ['M12 26 60 12l29 17-48 15ZM12 26v44l29 19 48-14V29M41 44v45M19 37v29l15 10M19 52l14 9M48 52l16-5m-16 5v24l11-3M78 57v11l-9 3M46 25l9 5 12-3M11 16l46-13M12 11l-2 10M58 0l-2 9M59 70l4-12 24-24 7 7-24 24Z M63 58l7 7M82 39l7 7',
+   'M63 58 87 34l7 7-24 24Z','M68 58l18-18']
+ ];
+ const icon=i=>{const [lines,face,mark]=drawings[i];return `<svg viewBox="0 -3 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="${lines}"/><path d="${face}" fill="var(--service-red)" stroke="var(--service-red)"/><path d="${mark}" stroke="white" stroke-width="1.4"/></svg>`};
+  function book(){document.querySelector('#crmo-consultation-dialog')?.showModal()}
+ const section=document.createElement('section');section.className='crmo-services crmo3047-about-section';section.id='services';
+ section.innerHTML=`<div class="service-heading crmo3047-about-inner"><h2 class="crmo3047-about-title">השירותים שלנו</h2><p class="crmo3047-about-text">אנחנו מתכננים חנויות, דוכנים וביתנים ומייעצים לעסקים שרוצים לשפר חלל קיים.</p></div><div class="service-grid">${[
+ ['חנויות וחללי מסחר','מתכננים את הדרך מהכניסה לחנות ועד למדף ולקופה.','#stores','לפרויקטים של חנויות'],
+ ['דוכנים ופופ־אפים','משלבים תצוגה, אחסון ושירות בשטח מצומצם.','#mall-kiosks','לפרויקטים של דוכנים'],
+ ['ביתנים לתערוכות','מתכננים מקום להדגמות, להתנסות ולשיחה עם מבקרים.','#exhibitions','לפרויקטים בתערוכות'],
+ ['ייעוץ אצלכם בחנות','בוחנים יחד את החנות ומזהים מה כדאי לשנות.','#crmo-consultation-dialog','לתיאום ייעוץ']
+ ].map((x,i)=>`<article>${icon(i)}<h3>${x[0]}</h3><p>${x[1]}</p><a href="${x[2]}" ${i===3?'data-book-consultation':''}>${x[3]}</a></article>`).join('')}</div><div class="service-how"><div><h2 class="crmo3047-about-title">איך אנחנו עובדים</h2></div><ol>${[
+ ['מקשיבים ומגדירים','מכירים את העסק, המקום, הקהל והתקציב.'],['מפתחים כיוון','מציעים רעיון וממחישים אותו בסקיצות ובהדמיות.'],['מתכננים לפרטים','בוחרים חומרים ומכינים שרטוטים לייצור.'],['מלווים את הביצוע','עוברים על התכניות עם היצרנים ועונים על שאלות מהשטח.']
  ].map((x,i)=>`<li><span>0${i+1}</span><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></div>`;
  if(['/', '/index.html','/admin/','/admin/editor/'].includes(location.pathname)){
   let jumpOnLoad=location.hash==='#services';
-  const insert=()=>{if(section.isConnected)return;const about=document.querySelector('#about');if(about){about.before(section);if(jumpOnLoad)requestAnimationFrame(()=>section.scrollIntoView({block:'start'}))}};
+  const insert=()=>{
+   const kiosk=document.querySelector('#stores [data-crmo-project-key*="sweet ice" i],#stores [data-crmo-project-key*="pop station" i]');
+   if(kiosk&&!document.getElementById('mall-kiosks')){
+    kiosk.id='mall-kiosks';
+    if(location.hash==='#mall-kiosks')requestAnimationFrame(()=>kiosk.scrollIntoView({block:'start'}));
+   }
+   if(section.isConnected)return;const about=document.querySelector('#about');if(about){about.after(section);if(jumpOnLoad)requestAnimationFrame(()=>section.scrollIntoView({block:'start'}))}};
   for(const event of ['pointerdown','keydown','wheel','touchstart'])document.addEventListener(event,()=>{jumpOnLoad=false},{once:true,passive:true});
+  section.addEventListener('click',event=>{
+   const anchor=event.target.closest('a[href^="#"]:not([data-book-consultation])');
+   if(!anchor || event.ctrlKey || event.metaKey || event.shiftKey)return;
+   const target=document.getElementById(anchor.hash.slice(1))||document.getElementById('stores');
+   if(!target)return;
+   event.preventDefault();history.pushState(null,'','#'+target.id);
+   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+  });
   insert();const obs=new MutationObserver(insert);obs.observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
  }else if(location.pathname==='/store-design/'){
   const box=document.createElement('section');box.className='crmo-consultation';box.innerHTML='<div><p class="service-eyebrow">גם בלי להתחיל בעיצוב מלא</p><h2>מבט חדש על החנות שלכם.</h2><p>פגישת ייעוץ במקום: נבחן יחד את הכניסה, מסלול הקונים והתצוגה, ונדבר על כיווני השיפור.</p></div><button type="button" data-book-consultation>לתיאום ייעוץ בחנות ←</button>';document.querySelector('#work')?.before(box);

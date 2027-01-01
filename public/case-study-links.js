@@ -1,17 +1,26 @@
-/* Approved case-study links; shared by public viewer and private editor. */
-(() => {
- const entries=[{"slug": "vodka-berlin", "title": "Vodka Berlin — אשליה של תנועה", "category": "pos-mix"}, {"slug": "joystick-plus", "title": "Joystick+ — להתנסות לפני שבוחרים", "category": "stores"}, {"slug":"babyland_2023","href":"/babyland_2023","title":"Huggies · Babyland 2023","category":"exhibitions"}];
- function mount(){
-  for(const entry of entries){
-   const ids=entry.category==='pos-mix'?['pos-mix','retail-pos']: [entry.category];
-   for(const id of ids){
-    const section=document.getElementById(id);
-    if(!section||section.querySelector('[data-case-study="'+entry.slug+'"]'))continue;
-    const p=document.createElement('p');p.dataset.caseStudy=entry.slug;p.style.cssText='margin:20px 0 0;font:inherit';
-    const a=document.createElement('a');a.href=entry.href||('/projects/'+entry.slug+'/');a.textContent='לסיפור הפרויקט: '+entry.title;
-    a.style.cssText='color:inherit;text-underline-offset:4px;display:inline-block;padding:10px 0';p.append(a);section.append(p);
-   }
-  }
- }
- mount();new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});
+/* Select a case only for the current tile, including when navigating within the lightbox. */
+(()=>{
+ const pages={
+ 'intro-huggies-babyland-2023':'/babyland_2023/',
+ 'gallery-7-tile-02':'/babyland_2023/',
+ 'gallery-4-tile-02':'/projects/joystick-plus/',
+ 'intro-vodka-berlin-2013':'/projects/vodka-berlin/',
+ 'vodka-berlin-product-design':'/projects/vodka-berlin/',
+ 'branding-ariel-bakeries':'/projects/ariel-bakeries/',
+ 'retail-pos-11':'/projects/ariel-bakeries/',
+ 'retail-pos-10':'/projects/bonjour/',
+ 'gallery-8-tile-02':'/projects/lindor/',
+ 'lindor-product-design':'/projects/lindor/'
+ };
+ const known=new Set('ahava-ein-bokek ahava-installation ariel-bakeries arlin-sweet-ice-2022 bonjour campanion huggies joystick-plus kotex lindor mn-optometry nicole nuts-factory vodka-berlin'.split(' '));
+ window.CRMOStoryFor=tile=>{
+  if(!tile)return '';
+  if(Object.hasOwn(pages,tile.tileId))return pages[tile.tileId];
+  try{
+   const u=new URL(tile.overlay?.link||'',location.origin);
+   const slug=u.pathname.split('/')[2];
+   if(u.origin===location.origin&&u.pathname==='/projects/'+slug+'/'&&known.has(slug))return u.pathname+u.hash;
+  }catch{}
+  return '';
+ };
 })();
