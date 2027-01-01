@@ -18,40 +18,47 @@ const drawings=[
   function book(){document.querySelector('#crmo-consultation-dialog')?.showModal()}
  const section=document.createElement('section');section.className='crmo-services crmo3047-about-section';section.id='services';
  section.innerHTML=`<div class="service-heading crmo3047-about-inner"><h2 class="crmo3047-about-title">השירותים שלנו</h2><p class="crmo3047-about-text">אנחנו מתכננים חנויות, דוכנים וביתנים ומייעצים לעסקים שרוצים לשפר חלל קיים.</p></div><div class="service-grid">${[
- ['חנויות וחללי מסחר','מתכננים את הדרך מהכניסה לחנות ועד למדף ולקופה.','#stores','לפרויקטים של חנויות'],
- ['דוכנים ופופ־אפים','משלבים תצוגה, אחסון ושירות בשטח מצומצם.','#mall-kiosks','לפרויקטים של דוכנים'],
- ['ביתנים לתערוכות','מתכננים מקום להדגמות, להתנסות ולשיחה עם מבקרים.','#exhibitions','לפרויקטים בתערוכות'],
- ['ייעוץ אצלכם בחנות','בוחנים יחד את החנות ומזהים מה כדאי לשנות.','#crmo-consultation-dialog','לתיאום ייעוץ']
- ].map((x,i)=>`<article>${icon(i)}<h3>${x[0]}</h3><p>${x[1]}</p><a href="${x[2]}" ${i===3?'data-book-consultation':''}>${x[3]}</a></article>`).join('')}</div><div class="service-how"><div><h2 class="crmo3047-about-title">איך אנחנו עובדים</h2></div><ol>${[
+ ['חנויות וחללים מסחריים','מתכננים את הדרך מהכניסה לחנות ועד למדף ולקופה.','/stores/','לפרויקטים של חנויות'],
+ ['דוכנים ופופ־אפים','משלבים תצוגה, אחסון ושירות בשטח מצומצם.','/kiosks/','לפרויקטים של דוכנים'],
+ ['ביתנים לתערוכות','מתכננים מקום להדגמות, להתנסות ולשיחה עם מבקרים.','/exhibitions/','לפרויקטים בתערוכות'],
+ ['ייעוץ אצלכם בחנות','בוחנים יחד את החנות ומזהים מה כדאי לשנות.','/consultation/','לתיאום ייעוץ']
+ ].map((x,i)=>`<article>${icon(i)}<h3>${x[0]}</h3><p>${x[1]}</p><a href="${x[2]}" target="_blank" rel="noopener" aria-label="${x[3]} (נפתח בלשונית חדשה)">${x[3]}</a></article>`).join('')}</div><div class="service-how"><div><h2 class="crmo3047-about-title">איך אנחנו עובדים</h2></div><ol>${[
  ['מקשיבים ומגדירים','מכירים את העסק, המקום, הקהל והתקציב.'],['מפתחים כיוון','מציעים רעיון וממחישים אותו בסקיצות ובהדמיות.'],['מתכננים לפרטים','בוחרים חומרים ומכינים שרטוטים לייצור.'],['מלווים את הביצוע','עוברים על התכניות עם היצרנים ועונים על שאלות מהשטח.']
  ].map((x,i)=>`<li><span>0${i+1}</span><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></div>`;
  if(['/', '/index.html','/admin/','/admin/editor/'].includes(location.pathname)){
-  let jumpOnLoad=location.hash==='#services';
+  const initialTarget=location.hash.slice(1);
+  let jumpOnLoad=['services','stores','kiosks','exhibitions'].includes(initialTarget);
+  function positionTarget(){
+   if(!jumpOnLoad || location.hash.slice(1)!==initialTarget)return;
+   document.getElementById(initialTarget)?.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  document.fonts?.ready.then(positionTarget);
+  window.addEventListener('load',positionTarget,{once:true});
   const insert=()=>{
-   const kiosk=document.querySelector('#stores [data-crmo-project-key*="sweet ice" i],#stores [data-crmo-project-key*="pop station" i]');
-   if(kiosk&&!document.getElementById('mall-kiosks')){
-    kiosk.id='mall-kiosks';
-    if(location.hash==='#mall-kiosks')requestAnimationFrame(()=>kiosk.scrollIntoView({block:'start'}));
+   if(location.hash==='#mall-kiosks'&&document.getElementById('kiosks')){
+    history.replaceState(history.state,'',location.pathname+location.search+'#kiosks');
+    requestAnimationFrame(()=>document.getElementById('kiosks')?.scrollIntoView());
    }
-   if(section.isConnected)return;const about=document.querySelector('#about');if(about){about.after(section);if(jumpOnLoad)requestAnimationFrame(()=>section.scrollIntoView({block:'start'}))}};
+   if(section.isConnected)return;const about=document.querySelector('#about');if(about){about.after(section);if(jumpOnLoad)requestAnimationFrame(positionTarget)}};
   for(const event of ['pointerdown','keydown','wheel','touchstart'])document.addEventListener(event,()=>{jumpOnLoad=false},{once:true,passive:true});
-  section.addEventListener('click',event=>{
-   const anchor=event.target.closest('a[href^="#"]:not([data-book-consultation])');
-   if(!anchor || event.ctrlKey || event.metaKey || event.shiftKey)return;
-   const target=document.getElementById(anchor.hash.slice(1))||document.getElementById('stores');
-   if(!target)return;
-   event.preventDefault();history.pushState(null,'','#'+target.id);
-   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
-  });
   insert();const obs=new MutationObserver(insert);obs.observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
  }else if(location.pathname==='/store-design/'){
   const box=document.createElement('section');box.className='crmo-consultation';box.innerHTML='<div><p class="service-eyebrow">גם בלי להתחיל בעיצוב מלא</p><h2>מבט חדש על החנות שלכם.</h2><p>פגישת ייעוץ במקום: נבחן יחד את הכניסה, מסלול הקונים והתצוגה, ונדבר על כיווני השיפור.</p></div><button type="button" data-book-consultation>לתיאום ייעוץ בחנות ←</button>';document.querySelector('#work')?.before(box);
  }
- const modal=document.createElement('dialog');modal.id='crmo-consultation-dialog';modal.className='crmo-consultation-dialog';modal.setAttribute('aria-labelledby','consult-title');
+ const standalone=document.getElementById('consultation-page');
+ const modal=document.createElement(standalone?'section':'dialog');modal.id='crmo-consultation-dialog';modal.className='crmo-consultation-dialog';modal.setAttribute('aria-labelledby','consult-title');
  modal.innerHTML=`<button type="button" class="consult-close" aria-label="סגירה">×</button><p class="service-eyebrow">ייעוץ בחנות · בתיאום מראש</p><h2 id="consult-title">נפגשים אצלכם בחנות.</h2><p>בחרו משך פגישה והעדפה למועד. המועד יאושר רק לאחר בדיקת זמינות.</p><form id="crmo-consultation-form"><fieldset><legend>משך הייעוץ</legend><div class="consult-options"><label><input type="radio" name="duration" value="one" checked><strong>שעה ראשונה</strong><span>₪800 <small>+ מע״מ</small></span></label><label><input type="radio" name="duration" value="two"><strong>עד שעתיים</strong><span>₪1,200 <small>+ מע״מ</small></span></label></div></fieldset><p class="consult-note">מחיר בסיס לפני מע״מ · בת ים וגוש דן הקרוב. המחיר והנסיעה יאושרו לפני קביעת הפגישה; לאזורים אחרים תינתן הצעת נסיעה.</p><div class="consult-fields"><label>שם העסק<input name="business" maxlength="200" required autocomplete="organization"></label><label>כתובת החנות<input name="address" maxlength="300" required autocomplete="street-address"></label><label>תאריך מועדף<input name="date" type="date" required></label><label>שעה מועדפת<input name="time" type="time" required></label><label>איש קשר<input name="person" maxlength="150" required autocomplete="name"></label><label>טלפון<input name="phone" type="tel" inputmode="tel" maxlength="40" required autocomplete="tel"></label><label>דוא״ל<input name="email" type="email" maxlength="254" required autocomplete="email"></label></div><label class="consult-check"><input type="checkbox" name="outside">החנות מחוץ לבת ים וגוש דן הקרוב — נדרשת הצעת נסיעה</label><div class="consult-honeypot" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div><button type="submit" class="consult-next">שליחת בקשת ייעוץ ←</button><p class="consult-note">נשתמש בפרטים כדי לחזור אליכם ולאשר זמינות ונסיעה. שליחת הבקשה אינה שומרת מועד ואינה מחייבת בתשלום. <a href="/#accessibility" target="_blank" rel="noopener">מדיניות הפרטיות</a></p></form><div id="crmo-consultation-status" role="status" hidden></div>`;
- document.body.append(modal);let opener;
+ if(standalone){
+  modal.classList.add('consult-page');
+  modal.querySelector('.consult-close').remove();
+  const title=modal.querySelector('h2'),h1=document.createElement('h1');
+  h1.id=title.id;h1.textContent='תיאום ייעוץ בחנות';title.replaceWith(h1);
+  standalone.replaceChildren(modal);
+ }else document.body.append(modal);
+ if(!standalone){let opener;
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-book-consultation]');if(btn){e.preventDefault();opener=btn;book()}});
  modal.querySelector('.consult-close').addEventListener('click',()=>modal.close());modal.addEventListener('close',()=>opener?.focus());
+ }
  const form=modal.querySelector('form'),status=modal.querySelector('#crmo-consultation-status'),submit=form.querySelector('[type="submit"]');
  let requestId=null,busy=false,done=false;
  const phone=form.elements.phone,date=form.elements.date;
@@ -67,7 +74,7 @@ const drawings=[
   const values=Object.fromEntries(new FormData(form));values.outside=form.elements.outside.checked;
   requestId||=crypto.randomUUID();
   const payload=window.CRMOConsultation.buildPayload(values,requestId,window.CRMOLeadOrigin?.()||{},location.pathname.startsWith('/admin')?'/':location.pathname);
-  busy=true;submit.disabled=true;modal.querySelector('.consult-close').disabled=true;form.setAttribute('aria-busy','true');
+  busy=true;submit.disabled=true;if(!standalone)modal.querySelector('.consult-close').disabled=true;form.setAttribute('aria-busy','true');
   const locked=[...form.querySelectorAll('input')].map(el=>[el,el.disabled]);locked.forEach(([el])=>el.disabled=true);
   status.hidden=false;status.textContent='שולחים את בקשת הייעוץ…';
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
@@ -78,6 +85,6 @@ const drawings=[
    status.setAttribute('tabindex','-1');status.focus();
    if(result.created&&!result.is_test){try{if(typeof window.gtag==='function')window.gtag('event','generate_lead',{lead_source:'consultation',transport_type:'beacon'});}catch{}}
   }catch(error){status.textContent=error.message==='rate_limited'?'נשלחו מספר פניות בזמן קצר. נסו שוב בעוד כמה דקות או חייגו 052-3346374.':'לא קיבלנו אישור שהבקשה נקלטה. הפרטים נשארו בטופס; אפשר לנסות שוב או לחייג 052-3346374.';}
-  finally{clearTimeout(timer);busy=false;submit.disabled=false;modal.querySelector('.consult-close').disabled=false;locked.forEach(([el,disabled])=>el.disabled=disabled);form.removeAttribute('aria-busy');}
+  finally{clearTimeout(timer);busy=false;submit.disabled=false;if(!standalone)modal.querySelector('.consult-close').disabled=false;locked.forEach(([el,disabled])=>el.disabled=disabled);form.removeAttribute('aria-busy');}
  });
 })();

@@ -50,10 +50,11 @@
     if (routes.length) {
       routes.forEach(([path,id,title]) => {
         if (excluded.has(id)) return;
-        if (id==='about') addLink('השירותים שלנו', '/#services');
         const section = document.getElementById(id);
         if (section?.dataset?.published === 'false' || section?.dataset?.unpublished === 'true') return;
-        addLink(id==='our-brands'?'המותגים שלנו':title, id==='our-brands'?'/#our-brands':window.CRMO_ROUTES.href(id));
+        const original=nav.querySelector('a[href$="#'+id+'"]');
+        addLink(id==='our-brands'?'המותגים שלנו':title,original?'/#'+id:window.CRMO_ROUTES.href(id));
+        if (id==='about') addLink('השירותים שלנו', '/#services');
       });
     } else {
       nav.querySelectorAll('a:not(.logo)').forEach(original =>

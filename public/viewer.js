@@ -1476,7 +1476,7 @@ function getExpandedTileLimitFor(id, gallery, item = getManagerItem(id)) {
     const inlineKey = getInlineExpandedKey(id, gallery);
     const chosenCompact = Number(gallery?.meta?.compactCount || 9);
     const available = getFullTileCountForExpanded(gallery?.tiles || []);
-    const completedRows = Math.max(6, Math.floor(available / 3) * 3);
+    const completedRows = ['intro','stores','kiosks'].includes(gallery?.galleryId) ? available : Math.max(6, Math.floor(available / 3) * 3);
     const compactLimit = isBrandGalleryObject(gallery) ? ([9,18,27].includes(Number(gallery?.meta?.brandLogoCount)) ? Number(gallery.meta.brandLogoCount) : BRANDS_STACK_TILE_LIMIT) : Math.min(([6,9,12,15,18,21,24].includes(chosenCompact) ? chosenCompact : 9), completedRows);
     if (!isExpandedTarget(id) && !inlineExpandedGalleryIds.has(inlineKey)) return compactLimit;
     const fullCount = isBrandGalleryObject(gallery) ? available : completedRows;
@@ -1705,10 +1705,11 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   const mobile = window.matchMedia('(max-width: 900px)').matches;
   const isSmallBusiness = String(gallery?.galleryId || '') === 'small-business';
   const columns = mobile ? 2 : 3;
-  const minimum = isSmallBusiness ? 6 : (mobile ? 4 : 6);
+  const partialRows = ['intro','stores','kiosks'].includes(gallery?.galleryId);
+  const minimum = partialRows ? 0 : isSmallBusiness ? 6 : (mobile ? 4 : 6);
   const count = isBrandWall
     ? candidates.length
-    : window.CRMO_ROUTES?.current() ? candidates.length : Math.min(limit, Math.max(minimum, Math.floor(candidates.length / columns) * columns));
+    : partialRows || window.CRMO_ROUTES?.current() ? candidates.length : Math.min(limit, Math.max(minimum, Math.floor(candidates.length / columns) * columns));
   candidates.slice(0,count).forEach(({tile,tileIndex,key})=>{
     const card = createGalleryCard(gallery, galleryIndex, tile, tileIndex, editEnabled);
     if (!isBrandWall) { card.dataset.crmoProjectKey = key; alreadyShown.add(key); }

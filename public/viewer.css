@@ -2605,3 +2605,32 @@ header{background:#fff !important;border-bottom:1px solid #e6e6e6 !important;}
 dialog.crmo-auth-modal{box-sizing:border-box;margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent}
 dialog.crmo-auth-modal::backdrop{background:transparent}
 .crmo-auth-modal__link{color:#ab3529;text-decoration:underline;text-underline-offset:.15em}
+
+#kiosks{scroll-margin-top:96px}
+@media(min-width:901px) and (max-width:1365px){
+ .app>header{width:calc(100vw - 48px);max-width:none;left:0;margin-inline:calc((100% - 100vw + 48px)/2)}
+ .app>header>.wrap{width:100%;max-width:none}
+ header nav.nav{gap:clamp(6px,1vw,12px);padding-inline-end:38px}
+ header nav.nav>a{padding-inline:clamp(2px,.36vw,5px)}
+ header nav.nav .logo img{max-width:14vw;object-fit:contain}
+}
+@media(min-width:901px) and (max-width:1060px){
+ header nav.nav{gap:5px;padding-inline-end:36px}
+ header nav.nav>a{padding-inline:2px}
+ header nav.nav .logo img{max-width:11vw}
+}
+@media(min-width:901px) and (max-width:965px){
+ header nav.nav{gap:5px;padding-inline-end:0}
+ body.role-admin header nav.nav, header nav.nav:has(.crmo-user-indicator){padding-inline-end:40px;gap:3px}
+ header nav.nav>a{padding-inline:1px}
+ header nav.nav .logo img{max-width:10vw}
+}
+@media(min-width:1081px){
+ :is(#intro,#stores,#kiosks) .crmo3045-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap{grid-column:span 2}
+ :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(3n+1):last-child{grid-column:3/span 2}
+ :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+}
+@media(max-width:1080px){
+ :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
+}

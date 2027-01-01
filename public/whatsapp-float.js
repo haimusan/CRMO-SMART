@@ -40,7 +40,7 @@
     }
     // Move clear of visible controls, including the lead form and the thank-you CTA.
     const floor = Math.max(16, innerHeight - box.bottom);
-    const controls = Array.from(document.querySelectorAll('form input, form textarea, form select, form button, form label, #lead p, #lead h2, a.btn, a.pill, summary, footer a, .crmo3047-footer a, .crmo3047-legal a'))
+    const controls = Array.from(document.querySelectorAll('form input, form textarea, form select, form button, form label, #services :is(h2,h3,p,a,svg,li), #lead p, #lead h2, a.btn, a.pill, summary, footer a, .crmo3047-footer a, .crmo3047-legal a'))
       .map(el => el.getBoundingClientRect())
       .filter(r => r.height && r.width && r.left < box.right + 6 && r.right > box.left - 6 && r.bottom > 0 && r.top < innerHeight)
       .sort((a,b) => b.top - a.top);

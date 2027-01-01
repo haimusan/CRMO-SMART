@@ -3,7 +3,7 @@
  'use strict';
  const entries = [
   ['selected-work','intro','עבודות נבחרות'],['more-work','intro-more','עבודות נוספות'],
-  ['brands','our-brands','מותגים'],['stores','stores','חנויות וחללי מסחר'],
+  ['brands','our-brands','מותגים'],['stores','stores','חנויות'],['kiosks','kiosks','דוכנים בקניונים'],
   ['branding','branding','מיתוג'],['product-design','product-design','עיצוב מוצר'],
   ['exhibitions','exhibitions','תערוכות'],['packaging','packaging','אריזות'],
   ['small-business','small-business','עסקים קטנים'],['pos-mix','gallery-18','POS MIX'],
@@ -19,6 +19,8 @@
  const shareURL = id => byId.has(id) ? new URL(href(id),location.origin).href : '';
  function current(){
   let path;try{path=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'');}catch(_){return null;}
+  path=path.replace(/\/index\.html$/,'');
+  if(path==='consultation')return {path,title:'תיאום ייעוץ בחנות',kind:'consultation'};
   const entry=entries.find(([key])=>key===path);
   return entry?{path:entry[0],galleryId:entry[1],title:entry[2],kind:entry[1]==='pos'?'all':['about','contact'].includes(entry[1])?'section':'gallery'}:null;
  }
@@ -51,16 +53,25 @@
  function render(adapter){
   const route=current();if(!route)return false;
   const {stack,galleries,editable,visible,renderGallery,renderAll,renderAbout,renderContact,renderFooter,renderLegal}=adapter;
+  const focused=['stores','kiosks','exhibitions','consultation'].includes(route.path);
+  if(route.kind==='consultation'){
+   const host=window.CRMOConsultationHost || document.getElementById('consultation-page');
+   if(host){window.CRMOConsultationHost=host;host.hidden=false;stack.appendChild(host)}
+  }
   const gallery=galleries.find(g=>g.galleryId===route.galleryId);
-  const heading=document.createElement('h1');heading.className='crmo-route-name';heading.textContent=route.title;stack.appendChild(heading);
-  const allowed=editable || (route.kind==='section' || (route.kind==='all'?visible('pos'):
+  const heading=document.createElement('h1');heading.className='crmo-route-name';heading.textContent=route.title;if(route.kind!=='consultation')stack.appendChild(heading);
+  const allowed=editable || route.kind==='consultation' || (route.kind==='section' || (route.kind==='all'?visible('pos'):
     gallery && gallery.meta?.visible!==false && gallery.meta?.published!==false && gallery.meta?.unpublished!==true && visible(route.galleryId)!==false));
   if(!allowed){
    const message=document.createElement('p');message.setAttribute('role','status');message.textContent='הגלריה אינה זמינה לצפייה כרגע.';stack.appendChild(message);
   }else if(route.kind==='all')renderAll();
   else if(route.kind==='gallery')renderGallery(gallery,galleries.indexOf(gallery));
-  const back=document.createElement('a');back.href='/';back.className='crmo-route-home';back.textContent='חזרה לעמוד הראשי';stack.appendChild(back);
-  renderAbout();renderContact();renderFooter();renderLegal();decorate();
+  if(allowed && ['stores','kiosks'].includes(route.path)){
+   const title=stack.querySelector('.crmo3047-gallery-title');
+   if(title){heading.className=title.className;heading.textContent=title.textContent;title.replaceWith(heading)}
+  }
+  const back=document.createElement('a');back.href=focused?'/#services':'/';back.className='crmo-route-home';back.textContent=focused?'חזרה לשירותים שלנו':'חזרה לעמוד הראשי';stack.appendChild(back);
+  if(!focused){renderAbout();renderContact()}renderFooter();renderLegal();decorate();
   return true;
  }
  canonicalize();
