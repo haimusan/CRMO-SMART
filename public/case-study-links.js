@@ -1,6 +1,6 @@
 /* Approved case-study links; shared by public viewer and private editor. */
 (() => {
- const entries=[{"slug": "vodka-berlin", "title": "Vodka Berlin — אשליה של תנועה", "category": "pos-mix"}, {"slug": "joystick-plus", "title": "Joystick+ — להתנסות לפני שבוחרים", "category": "stores"}, {"slug": "lindor", "title": "LINDOR — מאריזה לתצוגה", "category": "packaging"}, {"slug":"babyland_2023","href":"/babyland_2023","title":"Huggies · Babyland 2023","category":"exhibitions"}];
+ const entries=[{"slug": "vodka-berlin", "title": "Vodka Berlin — אשליה של תנועה", "category": "pos-mix"}, {"slug": "joystick-plus", "title": "Joystick+ — להתנסות לפני שבוחרים", "category": "stores"}, {"slug":"babyland_2023","href":"/babyland_2023","title":"Huggies · Babyland 2023","category":"exhibitions"}];
  function mount(){
   for(const entry of entries){
    const ids=entry.category==='pos-mix'?['pos-mix','retail-pos']: [entry.category];
