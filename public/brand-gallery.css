@@ -30,3 +30,5 @@
  .is-brands-gallery .crmo-brand-preview-card:focus-within .crmo3045-tile{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.is-brands-gallery .crmo-brand-preview-card *{transition:none!important}}
+
+.is-brands-gallery .crmo-optical-logo{display:block;padding:3px;box-sizing:border-box;overflow:hidden}
