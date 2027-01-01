@@ -27,7 +27,7 @@ const drawings=[
  ].map((x,i)=>`<li><span>0${i+1}</span><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></div>`;
  if(['/', '/index.html','/admin/','/admin/editor/'].includes(location.pathname)){
   const initialTarget=location.hash.slice(1);
-  let jumpOnLoad=['services','stores','kiosks','exhibitions'].includes(initialTarget);
+  let jumpOnLoad=initialTarget!=='' && [...document.querySelectorAll('header nav a')].some(a=>a.hash==='#'+initialTarget);
   function positionTarget(){
    if(!jumpOnLoad || location.hash.slice(1)!==initialTarget)return;
    document.getElementById(initialTarget)?.scrollIntoView({block:'start',behavior:'instant'});
@@ -39,7 +39,14 @@ const drawings=[
     history.replaceState(history.state,'',location.pathname+location.search+'#kiosks');
     requestAnimationFrame(()=>document.getElementById('kiosks')?.scrollIntoView());
    }
-   if(section.isConnected)return;const about=document.querySelector('#about');if(about){about.after(section);if(jumpOnLoad)requestAnimationFrame(positionTarget)}};
+   if(section.isConnected)return;const about=document.querySelector('#about');if(about){about.after(section);if(jumpOnLoad){
+     // Content sync restores the old viewport on its first animation frame.
+     // Apply the requested anchor once, after that restoration, unless the visitor has moved.
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      positionTarget();
+      jumpOnLoad=false;
+     }));
+    }}};
   for(const event of ['pointerdown','keydown','wheel','touchstart'])document.addEventListener(event,()=>{jumpOnLoad=false},{once:true,passive:true});
   insert();const obs=new MutationObserver(insert);obs.observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
  }else if(location.pathname==='/store-design/'){
