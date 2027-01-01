@@ -52,7 +52,7 @@
         if (excluded.has(id)) return;
         const section = document.getElementById(id);
         if (section?.dataset?.published === 'false' || section?.dataset?.unpublished === 'true') return;
-        addLink(title, window.CRMO_ROUTES.href(id));
+        addLink(id==='our-brands'?'המותגים שלנו':title, id==='our-brands'?'/#our-brands':window.CRMO_ROUTES.href(id));
       });
     } else {
       nav.querySelectorAll('a:not(.logo)').forEach(original =>
