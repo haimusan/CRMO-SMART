@@ -1,6 +1,9 @@
 /* Select a case only for the current tile, including when navigating within the lightbox. */
 (()=>{
  const pages={
+ 'pos-sub-4-roastelier-20261024':'/projects/roastelier/',
+ 'exhibition-nescafe-20261026':'/projects/roastelier/#festival',
+ 'pos-counter-roastelier-single-20261028':'/projects/roastelier/#counter',
  'intro-huggies-babyland-2023':'/babyland_2023/',
  'gallery-7-tile-02':'/babyland_2023/',
  'gallery-4-tile-02':'/projects/joystick-plus/',
