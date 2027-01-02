@@ -4,3 +4,6 @@ exclude:
   - assets/portfolio/review-2026-11-28/ringo-pencil-form-restored.webp
   - assets/portfolio/review-2026-11-28/ringo-red-studio-front.webp
   - assets/portfolio/review-2026-11-28/ringo-red-studio-three-quarter.webp
+# Superseded international variants (source retained).
+  - assets/portfolio/selection-2026-11-30/patisserie-bonjour-oven-counter.webp
+  - assets/portfolio/selection-2026-11-30/patisserie-bonjour-pastry-case.webp
