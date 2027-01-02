@@ -1,0 +1,6 @@
+# Hold the four RINGO images out of the public Pages build. Keep source files intact.
+exclude:
+  - assets/portfolio/review-2026-11-28/ringo-forward-vision-cone.webp
+  - assets/portfolio/review-2026-11-28/ringo-pencil-form-restored.webp
+  - assets/portfolio/review-2026-11-28/ringo-red-studio-front.webp
+  - assets/portfolio/review-2026-11-28/ringo-red-studio-three-quarter.webp
