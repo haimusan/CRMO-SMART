@@ -1476,7 +1476,7 @@ function getExpandedTileLimitFor(id, gallery, item = getManagerItem(id)) {
     const inlineKey = getInlineExpandedKey(id, gallery);
     const chosenCompact = Number(gallery?.meta?.compactCount || 9);
     const available = getFullTileCountForExpanded(gallery?.tiles || []);
-    const completedRows = ['intro','stores','kiosks'].includes(gallery?.galleryId) ? available : Math.max(6, Math.floor(available / 3) * 3);
+    const completedRows = ['intro','intro-more','stores','kiosks'].includes(gallery?.galleryId) ? available : Math.max(6, Math.floor(available / 3) * 3);
     const compactLimit = isBrandGalleryObject(gallery) ? ([9,18,27].includes(Number(gallery?.meta?.brandLogoCount)) ? Number(gallery.meta.brandLogoCount) : BRANDS_STACK_TILE_LIMIT) : Math.min(([6,9,12,15,18,21,24].includes(chosenCompact) ? chosenCompact : 9), completedRows);
     if (!isExpandedTarget(id) && !inlineExpandedGalleryIds.has(inlineKey)) return compactLimit;
     const fullCount = isBrandGalleryObject(gallery) ? available : completedRows;
@@ -1697,7 +1697,9 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   (gallery.tiles || []).forEach((tile, tileIndex) => {
     if (candidates.length >= limit || tile?.isVisible === false) return;
     if (!isBrandWall && !tileHasMeaningfulContent(tile)) return;
-    const key = crmoProjectKey(tile);
+    // Alternate opening covers keep the original tile visible in its subject gallery.
+    const isOpeningPick = ['intro','intro-more'].includes(gallery.galleryId) && String(tile.tileId).startsWith('opening-pick-');
+    const key = (isOpeningPick ? 'opening:' : '') + crmoProjectKey(tile);
     if (!expanded && !isBrandWall && (alreadyShown.has(key) || candidateKeys.has(key))) { suppressed += 1; return; }
     candidates.push({tile,tileIndex,key});
     if (!isBrandWall) candidateKeys.add(key);
@@ -1705,7 +1707,7 @@ function crmoRenderCuratedGrid(grid, section, gallery, galleryIndex, editEnabled
   const mobile = window.matchMedia('(max-width: 900px)').matches;
   const isSmallBusiness = String(gallery?.galleryId || '') === 'small-business';
   const columns = mobile ? 2 : 3;
-  const partialRows = ['intro','stores','kiosks'].includes(gallery?.galleryId);
+  const partialRows = ['intro','intro-more','stores','kiosks'].includes(gallery?.galleryId);
   const minimum = partialRows ? 0 : isSmallBusiness ? 6 : (mobile ? 4 : 6);
   const count = isBrandWall
     ? candidates.length

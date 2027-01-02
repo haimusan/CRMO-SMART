@@ -2626,11 +2626,11 @@ dialog.crmo-auth-modal::backdrop{background:transparent}
  header nav.nav .logo img{max-width:10vw}
 }
 @media(min-width:1081px){
- :is(#intro,#stores,#kiosks) .crmo3045-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
- :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap{grid-column:span 2}
- :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(3n+1):last-child{grid-column:3/span 2}
- :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+ :is(#intro,#intro-more,#stores,#kiosks) .crmo3045-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ :is(#intro,#intro-more,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap{grid-column:span 2}
+ :is(#intro,#intro-more,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(3n+1):last-child{grid-column:3/span 2}
+ :is(#intro,#intro-more,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
 }
 @media(max-width:1080px){
- :is(#intro,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
+ :is(#intro,#intro-more,#stores,#kiosks) .crmo3045-grid>.crmo3045-tile-wrap:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
 }
